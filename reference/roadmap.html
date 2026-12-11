@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Backend Roadmap</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  td.day { white-space: nowrap; font-weight: 600; }
+  td.day small { display: block; font-weight: 400; color: var(--muted); }
+  td ul { margin: 0; padding-left: 1rem; }
+  td li { margin: 0.1rem 0; }
+  .yt { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<nav class="course-nav">
+  <a href="../lessons/0001-phase1-entry-test.html">Bài 0001: Entry test</a>
+  <a href="../lessons/0002-day01-basic-oop-inside-the-jvm.html">Bài 0002: Day 1</a>
+  <a href="glossary.html">Glossary</a>
+</nav>
+
+<div class="kicker">Reference</div>
+<h1>Lộ trình Java Backend</h1>
+<div class="meta"><span>Nguồn: Google Sheet "Java training plan"</span><span>Bắt đầu 14/12/2026</span><span>Java 25 LTS · Spring Boot 4</span></div>
+
+<div class="callout"><b>Kết quả entry test (10/12): 14/30.</b> Mục 1–6: 10/10 → rút gọn. Mục 7–20: 4/20 → phần lớn học kỹ. Xem <a href="../learning-records/0002-phase1-entry-test-oop-strong-java-mechanics-weak.md">learning record 0002</a>.</div>
+<p class="lede">Thứ tự và số ngày giữ đúng theo sheet. Mỗi ngày ghi rõ <b>video số mấy</b>. <span class="tag must">bắt buộc</span> là video phải xem, còn lại là tuỳ chọn.</p>
+
+<div class="callout note">Lịch giả định học <b>thứ Hai–thứ Sáu</b>, nghỉ 01/01/2027. Số giờ/ngày chưa chốt. Sau entry test, mục nào "Rút gọn" vẫn giữ nguyên ngày, phần thời gian dư dùng để ôn mục yếu.</div>
+
+<h2>Ký hiệu video</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Ký hiệu</th><th>Kênh</th><th>Cách tìm</th></tr></thead>
+<tbody>
+<tr><td>TITV NN</td><td><a href="https://www.youtube.com/playlist?list=PLyxSzL3F748401hWFgJ8gKMnN6MM8QQ7F">TITV (VI)</a></td><td>Tiêu đề "Java NN. …". Bỏ 77–103 (Swing).</td></tr>
+<tr><td>GL Bài NN</td><td><a href="https://www.youtube.com/playlist?list=PLayYhLZuuO9ty9YiCDekVpCh_4V7NzO4C">giáo.làng (VI)</a></td><td>Mỗi bài có 3–4 phiên bản, chỉ xem <b>phiên bản 1</b> (link dưới đã trỏ đúng).</td></tr>
+<tr><td>Telusko #NN</td><td><a href="https://www.youtube.com/playlist?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5">Telusko (EN)</a></td><td>Tiêu đề "#NN …"</td></tr>
+</tbody></table></div>
+
+<h2>Phase 1: Java Basic &amp; OOP (13,75 ngày)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Ngày</th><th>Mục trong sheet</th><th>Video</th></tr></thead>
+<tbody>
+<tr><td class="day">Trước D1<small>10–13/12</small></td><td><a href="../lessons/0001-phase1-entry-test.html">Cài JDK 25 + Phase 1 entry test</a></td><td>–</td></tr>
+
+<tr><td class="day">D1<small>T2 14/12</small></td><td><span class="tag" style="color:var(--ok)">Rút gọn</span> <a href="../lessons/0002-day01-basic-oop-inside-the-jvm.html"><b>1. Basic of OOP</b></a>: class/object, attribute, method, constructor, stack &amp; heap, static, this</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=PhNMk1yOCMY">GL Bài 06</a>: Object lưu trong RAM</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=_GK3WoFFKUE">Telusko #26</a>: Stack and Heap</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=pGGbzNGj2-M">TITV 30</a>: class &amp; constructor · <a class="yt" href="https://www.youtube.com/watch?v=2Q1OHRzvQdk">GL Bài 08</a>: Static · <a class="yt" href="https://www.youtube.com/watch?v=k_SJOnVa_G0">Telusko #42</a>: this</li>
+</ul></td></tr>
+
+<tr><td class="day">D2<small>T3 15/12</small></td><td><span class="tag" style="color:var(--ok)">Rút gọn</span> <b>2. Encapsulation</b>: access modifiers, getter/setter, data hiding<br><b>3. Inheritance</b> (phần 1): extends, super, is-a</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=EtTC8IZIdU0">TITV 48</a>: public/protected/private</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=u2oT-qogaFI">Telusko #51</a>: this and super</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=IPBxdGdWbH0">TITV 32</a>: get/set · <a class="yt" href="https://www.youtube.com/watch?v=bUbJ0uPCbWU">TITV 39</a>: kế thừa · <a class="yt" href="https://www.youtube.com/watch?v=BuTN5aGNoh8">GL Bài 17</a></li>
+</ul></td></tr>
+
+<tr><td class="day">D3<small>T4 16/12</small></td><td><span class="tag" style="color:var(--ok)">Rút gọn</span> <b>3. Inheritance</b> (phần 2): instanceof, upcasting, downcasting<br><b>4. Polymorphism</b>: overloading vs overriding</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=Q8cTydJSawQ">Telusko #59</a>: Upcasting/Downcasting</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=htfxprhfG9I">TITV 42</a>: Overriding + <a class="yt" href="https://www.youtube.com/watch?v=_uvzAWRP7Rw">TITV 43</a>: Overloading</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=8C_YRYXCuwc">Telusko #56</a>: Dynamic Method Dispatch</li>
+</ul></td></tr>
+
+<tr><td class="day">D4<small>T5 17/12</small></td><td><span class="tag" style="color:var(--ok)">Rút gọn</span> <b>5. Interface &amp; Abstract class</b>: abstract method, multiple inheritance</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=Opjbc-q8zNQ">TITV 44</a>: Abstract + <a class="yt" href="https://www.youtube.com/watch?v=-pTggzjl_04">TITV 46</a>: Interface</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=0-EmH82R88s">TITV 41</a>: vì sao không đa kế thừa · <a class="yt" href="https://www.youtube.com/watch?v=AG_7wWFBquQ">Telusko #66</a> · <a class="yt" href="https://www.youtube.com/watch?v=aPnX5li3W2c">GL Bài 26</a></li>
+</ul></td></tr>
+
+<tr><td class="day">D5<small>T6 18/12</small></td><td><span class="tag" style="color:var(--ok)">Rút gọn</span> <b>6. SOLID</b> (phần 1): S, O, L</td>
+<td><ul><li><span class="tag must">bắt buộc</span> <a href="https://www.facebook.com/kido.kaitou">Khải Thợ Code</a>: SERIES SOLID [1/5]–[3/5] (Facebook, đối chiếu lại nguồn chính thức)</li></ul></td></tr>
+
+<tr><td class="day">D6<small>T2 21/12</small></td><td><b>6. SOLID</b> (phần 2): I, D<br><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>7–11. Java core</b>: 8 data types, casting, autoboxing, control flow, arrays, inner class, keywords <i>(sai cả 2 câu: chia int, Integer cache)</i></td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> Khải Thợ Code [4/5]–[5/5]</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=Fyc86kVIePE">Telusko #60</a>: Wrapper class</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=BwOt3IeeP64">TITV 10</a>: ép kiểu · <a class="yt" href="https://www.youtube.com/watch?v=9Mbe0X8CxC0">TITV 53</a>: copy mảng · <a class="yt" href="https://www.youtube.com/watch?v=UVOztdkD7WE">Telusko #62</a>: Inner class</li>
+</ul></td></tr>
+
+<tr><td class="day">D7<small>T3 22/12</small></td><td><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>12. Collections</b>: hashCode/equals, Iterator, List, Set, Map, Queue/Deque, Comparable vs Comparator</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=IzOSVtTC7Fw">TITV 34</a>: equals &amp; hashCode</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=Kn1RbK02YpM">Telusko #91</a>: Collection API + <a class="yt" href="https://www.youtube.com/watch?v=ZA2oNhtNk3w">#95</a>: Comparator vs Comparable</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=BqQ0qR8kmw8">Telusko #92</a>–<a class="yt" href="https://www.youtube.com/watch?v=VcXYlkICcQU">#94</a> · <a class="yt" href="https://www.youtube.com/watch?v=VbBt-XBexIc">TITV 63</a>: Queue/Deque · <a class="yt" href="https://www.youtube.com/watch?v=HgICvpQWiRE">TITV 65</a>: Map</li>
+</ul></td></tr>
+
+<tr><td class="day">D8<small>T4 23/12</small></td><td><span class="tag" style="color:var(--warn)">Bình thường</span> <b>13. I/O</b>: InputStream/OutputStream, File*, Buffered*, serialization<br><b>13. NIO</b> (phần 1): <code>Path</code>, <code>Files</code></td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=Y5Px95AU1Ws">TITV 71</a>: ghi file · <a class="yt" href="https://www.youtube.com/watch?v=E_BkxGiFcTs">TITV 72</a>: đọc file · <a class="yt" href="https://www.youtube.com/watch?v=zskL0Nje1Bg">TITV 73</a>: lưu object</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=p7YsBED-rEw">TITV 74</a>: đọc object · <a class="yt" href="https://www.youtube.com/watch?v=7Bda3t2lP70">TITV 75</a>: tổng kết</li>
+<li>NIO: không có video, đọc <a href="https://dev.java/learn/java-io/">dev.java: Java I/O</a></li>
+</ul></td></tr>
+
+<tr><td class="day">D9<small>T5 24/12</small></td><td><b>13. NIO</b> (phần 2)<br><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>14. Generic</b><br><span class="tag" style="color:var(--warn)">Bình thường</span> <b>15. Exception</b> (phần 1): checked vs unchecked, hierarchy</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=h2Erprh6x_A">TITV 66</a>: Generics</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=IBttEEFkH_Y">Telusko #79</a>: Exception hierarchy</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=5r_ERSm7NKE">Telusko #76</a>–<a class="yt" href="https://www.youtube.com/watch?v=Ky8P70QlKNU">#78</a></li>
+</ul></td></tr>
+
+<tr><td class="day">D10<small>T6 25/12</small></td><td><b>15. Exception</b> (phần 2): throw/throws, custom, try-with-resources<br><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>16. String API</b><br><span class="tag" style="color:var(--warn)">Bình thường</span> <b>17. JUnit</b></td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=hVQR0ZHFk-o">Telusko #84</a>: try-with-resources · <a class="yt" href="https://www.youtube.com/watch?v=JjIewPuyexA">#35</a>: Mutable vs Immutable · <a class="yt" href="https://www.youtube.com/watch?v=WQ4aA4-MESE">#36</a>: StringBuilder/Buffer</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=laPmEW913_k">Telusko JUnit 5</a> (chỉ phần assertions)</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=V_jVp6WdW0Y">Telusko #81</a>: Custom exception · <a class="yt" href="https://www.youtube.com/watch?v=y7C2dRC9C44">#82</a>: throws</li>
+</ul></td></tr>
+
+<tr><td class="day">D11<small>T2 28/12</small></td><td><span class="tag" style="color:var(--warn)">Bình thường</span> <b>18. Modern Java</b> (phần 1): lambda, functional interface, streams</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=Gs8ZPKCFlTc">Telusko #73</a>–<a class="yt" href="https://www.youtube.com/watch?v=aecXHkZ-kJY">#74</a>: Functional interface, lambda</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=B-U-ItdMUVw">Telusko #96</a> + <a class="yt" href="https://www.youtube.com/watch?v=ak3BxYzSqsQ">#98</a>: Stream API</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=IvXf2pDCr5s">Telusko #75</a> · #99 (map/filter/reduce) trong playlist</li>
+</ul></td></tr>
+
+<tr><td class="day">D12<small>T3 29/12</small></td><td><b>18. Modern Java</b> (phần 2): Optional, var, records, switch expressions, text blocks, sealed, virtual threads<br><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>19. Singleton</b></td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=AZb1wLIQ1R4">Telusko: What's new in Java Switch</a></li>
+<li>Records / sealed / var: các video sau #99 trong <a href="https://www.youtube.com/playlist?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5">playlist Telusko</a></li>
+<li>Optional, virtual threads: không có video, đọc <a href="https://dev.java/learn/">dev.java</a> · <a href="https://www.youtube.com/playlist?list=PLsyeobzWxl7rqhgfVySFnwhtS4QUT4805">Telusko Singleton</a></li>
+</ul></td></tr>
+
+<tr><td class="day">D13<small>T4 30/12</small></td><td><b>19. Builder, Factory</b> (Abstract Factory, Observer: tự học)<br><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>20. Multi-threading</b> (phần 1): Thread, Runnable, Callable, ExecutorService, Future</td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a href="https://www.youtube.com/playlist?list=PLsyeobzWxl7r2ZX1fl-7CKnayxHJA_1ol">Telusko Design Patterns</a>: chỉ Builder, Factory</li>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=KuvkahVyY9E">Telusko #85</a>, <a class="yt" href="https://www.youtube.com/watch?v=Z4KSgLpY0d8">#88</a>: Runnable vs Thread</li>
+<li><a class="yt" href="https://www.youtube.com/watch?v=UfMM924sBvg">Telusko #86</a>–<a class="yt" href="https://www.youtube.com/watch?v=yyLy-an_CXY">#87</a></li>
+</ul></td></tr>
+
+<tr><td class="day">D14<small>T5 31/12</small></td><td><span class="tag" style="color:var(--bad)">Học kỹ</span> <b>20. Multi-threading</b> (phần 2): race condition, synchronized, wait/notify, ReentrantLock, Semaphore, CountDownLatch, CyclicBarrier, thread state<br><i>+ Ôn Phase 1 + Phase 2 entry test</i></td>
+<td><ul>
+<li><span class="tag must">bắt buộc</span> <a class="yt" href="https://www.youtube.com/watch?v=7eV4nib3Cm8">Telusko #89</a>: Race condition + <a class="yt" href="https://www.youtube.com/watch?v=IWll7sfz3g0">#90</a>: Thread states</li>
+<li><a href="https://www.youtube.com/watch?v=gvQGKRlgop4">freeCodeCamp Multithreading</a>: chỉ các chương locks/latch/semaphore</li>
+</ul></td></tr>
+</tbody></table></div>
+
+<h2>Phase 2: SQL &amp; JDBC (7 ngày, dự kiến 04–12/01/2027)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Ngày</th><th>Mục trong sheet</th><th>Outcome cần trả lời</th></tr></thead>
+<tbody>
+<tr><td class="day">P2-D1<small>T2 04/01</small></td><td>1. SQL Basics: PostgreSQL bằng Docker, CREATE, SELECT, WHERE, INSERT/UPDATE/DELETE</td><td>Database là gì? Biết gì về SQL?</td></tr>
+<tr><td class="day">P2-D2<small>T3 05/01</small></td><td>2. Sorting, GROUP BY/HAVING, LIKE · 3. Must-know (phần 1): NULL, auto increment, ALTER, Joins</td><td>WHERE vs HAVING? Inner vs Outer Join?</td></tr>
+<tr><td class="day">P2-D3<small>T4 06/01</small></td><td>3. Must-know (phần 2): subquery, LIMIT/OFFSET, UNION, index, views · 4. Functions</td><td>Trigger để làm gì? SQL Injection? UNION làm gì? Function là gì?</td></tr>
+<tr><td class="day">P2-D4<small>T5 07/01</small></td><td>5. Stored procedure (optional)</td><td>Stored procedure là gì? So với function?</td></tr>
+<tr><td class="day">P2-D5<small>T6 08/01</small></td><td>6. Exercise query (sheet DB Design)</td><td>Viết được query</td></tr>
+<tr><td class="day">P2-D6<small>T2 11/01</small></td><td>7. JDBC: PreparedStatement, transaction &amp; ACID, isolation level, SELECT … FOR UPDATE</td><td>–</td></tr>
+<tr><td class="day">P2-D7<small>T3 12/01</small></td><td>8. Exercise JDBC</td><td>–</td></tr>
+</tbody></table></div>
+
+<h2>Phase 3: Java Advanced &amp; Spring (25 ngày, từ 13/01/2027)</h2>
+<p class="muted">Ngày cụ thể chốt khi bắt đầu Phase 3 (Tết Nguyên đán 2027 rơi vào đầu tháng 2).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ngày</th><th>Mục</th><th class="num">Số ngày</th></tr></thead>
+<tbody>
+<tr><td class="day">P3-D1</td><td>1. Maven</td><td class="num">1</td></tr>
+<tr><td class="day">P3-D2</td><td>2. Logging: SLF4J + Logback</td><td class="num">1</td></tr>
+<tr><td class="day">P3-D3</td><td>3. RESTful API</td><td class="num">1</td></tr>
+<tr><td class="day">P3-D4–6</td><td>4. Spring Core: IoC, DI, bean scope/lifecycle (đối chiếu NestJS <code>@Injectable/@Module</code>)</td><td class="num">3</td></tr>
+<tr><td class="day">P3-D7–8</td><td>5. Spring MVC, Spring Boot 4: Tomcat vs Jetty (Undertow đã bị bỏ ở Boot 4)</td><td class="num">2</td></tr>
+<tr><td class="day">P3-D9–10</td><td>6. Spring REST: validation, @ControllerAdvice, DTO, Lombok, OpenAPI</td><td class="num">2</td></tr>
+<tr><td class="day">P3-D11–13</td><td>7. Spring Data JPA: mapping, repository, entity lifecycle, transaction</td><td class="num">3</td></tr>
+<tr><td class="day">P3-D14–16</td><td>8. Spring Security 7: BCrypt, JWT, role-based</td><td class="num">3</td></tr>
+<tr><td class="day">P3-D17–18</td><td>9. Testing: JUnit + Mockito, @WebMvcTest, @DataJpaTest, Testcontainers</td><td class="num">2</td></tr>
+<tr><td class="day">P3-D19</td><td>10. Flyway + Docker Compose</td><td class="num">1</td></tr>
+<tr><td class="day">P3-D20</td><td>11. JPA performance: N+1, LAZY/EAGER, propagation</td><td class="num">1</td></tr>
+<tr><td class="day">P3-D21–25</td><td>12. Restaurant implementation</td><td class="num">5</td></tr>
+</tbody></table></div>
+</main>
+</body>
+</html>

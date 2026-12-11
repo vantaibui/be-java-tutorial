@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Glossary</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style> td:first-child { white-space: nowrap; font-weight: 600; font-family: var(--mono); font-size: 0.85rem; } </style>
+</head>
+<body>
+<main>
+<nav class="course-nav"><a href="roadmap.html">Lộ trình</a></nav>
+<div class="kicker">Reference</div>
+<h1>Glossary</h1>
+<p class="lede">Thuật ngữ thống nhất dùng trong mọi bài. Giữ tên tiếng Anh, giải thích tiếng Việt, kèm chỗ tương đương trong TS. Bổ sung sau mỗi ngày học.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th><th>Ở TS/JS</th><th>Bài</th></tr></thead>
+<tbody>
+<tr><td>stack</td><td>Vùng nhớ riêng của từng thread, chứa frame của mỗi lời gọi method (biến local, tham số)</td><td>Call stack (cũng có)</td><td><a href="../lessons/0002-day01-basic-oop-inside-the-jvm.html">D1</a></td></tr>
+<tr><td>heap</td><td>Vùng nhớ dùng chung, chứa mọi object và mảng; GC dọn</td><td>Heap của V8</td><td>D1</td></tr>
+<tr><td>frame</td><td>Khối trên stack tạo ra mỗi khi gọi method, mất đi khi method return</td><td>Giống</td><td>D1</td></tr>
+<tr><td>reference</td><td>Giá trị "địa chỉ" trỏ tới object trên heap</td><td>Giống biến object trong JS</td><td>D1</td></tr>
+<tr><td>primitive</td><td>8 kiểu giá trị thô: <code>boolean char byte short int long float double</code></td><td><code>number</code>, <code>boolean</code>… nhưng TS chỉ có 1 kiểu số</td><td>D1, D6</td></tr>
+<tr><td>pass-by-value</td><td>Java luôn copy giá trị khi truyền tham số; với object thì copy cái reference</td><td>Giống JS</td><td>D1</td></tr>
+<tr><td>default value</td><td>Field chưa gán nhận 0 / false / null. Biến local thì <b>không</b> có giá trị mặc định</td><td><code>undefined</code></td><td>D1</td></tr>
+<tr><td>default constructor</td><td>Constructor không tham số do compiler sinh, chỉ khi class không khai báo constructor nào</td><td>Constructor rỗng ngầm định</td><td>D1</td></tr>
+<tr><td>prologue / epilogue</td><td>Phần constructor trước / sau lời gọi <code>super(…)</code>/<code>this(…)</code> (JEP 513, Java 25)</td><td>TS 4.6: code trước <code>super()</code></td><td>D1</td></tr>
+<tr><td>static</td><td>Thuộc về class, không thuộc object; chọn lúc compile; không override được</td><td><code>static</code> (tương tự)</td><td>D1</td></tr>
+<tr><td>hiding</td><td>Subclass khai báo lại static method cùng chữ ký: <i>che</i> chứ không override</td><td>–</td><td>D1</td></tr>
+<tr><td>dynamic dispatch</td><td>Chọn method override theo kiểu <b>thật</b> của object lúc runtime</td><td>Prototype chain lookup</td><td>D1, D3</td></tr>
+<tr><td>overloading</td><td>Cùng tên, khác tham số; chọn <b>lúc compile</b> theo kiểu khai báo</td><td>Overload signatures (chỉ ở mức type)</td><td>D3</td></tr>
+<tr><td>overriding</td><td>Subclass viết lại method của cha; chọn <b>lúc runtime</b></td><td>Giống</td><td>D3</td></tr>
+<tr><td><code>==</code> / <code>equals</code></td><td><code>==</code>: so giá trị primitive hoặc <b>địa chỉ</b> reference. <code>equals</code>: so nội dung nếu class override</td><td><code>===</code> trên object cũng so địa chỉ</td><td>D1, D7, D10</td></tr>
+<tr><td>compact source file</td><td>File <code>.java</code> chỉ có <code>void main()</code> và method/field, không cần khai báo class (JEP 512, Java 25)</td><td>Script <code>.ts</code></td><td><a href="../lessons/0001-phase1-entry-test.html">0001</a></td></tr>
+</tbody></table></div>
+</main>
+</body>
+</html>

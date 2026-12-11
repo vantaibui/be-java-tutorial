@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 1 Entry Test</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/quiz.css">
+</head>
+<body>
+<main>
+<nav class="course-nav">
+  <a href="../reference/roadmap.html">Lộ trình</a>
+  <span class="muted">Bài 0001 · Trước Day 1</span>
+  <a href="0002-day01-basic-oop-inside-the-jvm.html">Bài tiếp: Day 1, Basic of OOP →</a>
+</nav>
+
+<div class="kicker">Phase 1 · Entry test</div>
+<h1>Bạn đã biết bao nhiêu Java?</h1>
+<div class="meta"><span>Làm trước thứ Hai 14/12/2026</span><span>≈ 10' cài đặt + 25' test</span><span>30 câu, 2 câu/nhóm</span></div>
+
+<p class="lede">Bài này có 2 việc: cài <b>Java 25</b> để chạy thử code, và làm test 30 câu. Kết quả từng nhóm quyết định mục nào trong Phase 1 bạn được <b>học rút gọn</b>.</p>
+
+<h2>1. Cài Java 25 (LTS)</h2>
+<p>Máy bạn hiện chưa có JDK. Dùng bản <b>Eclipse Temurin 25</b> (build OpenJDK miễn phí):</p>
+<pre><code>brew install --cask temurin@25
+java -version        <span class="c"># phải thấy dòng bắt đầu bằng: openjdk version "25.0.…"</span></code></pre>
+<div class="callout note">Gõ đúng <code>temurin@25</code>. Cask <code>temurin</code> không kèm số hiện là JDK 27 (bản không LTS), lộ trình không dùng bản này.</div>
+
+<h3>Chạy thử 1 file, không cần project</h3>
+<p>Tạo file <code>Hello.java</code>:</p>
+<pre><code><span class="k">void</span> main() {
+    IO.println("Hello, Java 25");
+}</code></pre>
+<pre><code>java Hello.java      <span class="c"># → Hello, Java 25</span></code></pre>
+
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th class="ts">TypeScript</th><th class="java">Java 25</th></tr></thead>
+<tbody>
+<tr><td>Chạy 1 file</td><td><code>npx tsx hello.ts</code></td><td><code>java Hello.java</code> (tự compile trong bộ nhớ)</td></tr>
+<tr><td>File tối thiểu</td><td><code>console.log("hi")</code></td><td><code>void main() { IO.println("hi"); }</code></td></tr>
+<tr><td>Code "cổ điển"</td><td>n/a</td><td><code>public class Hello { public static void main(String[] args) {…} }</code>: vẫn đúng, vẫn gặp nhiều trong code cũ</td></tr>
+</tbody></table></div>
+<p class="muted"><small>Cú pháp <code>void main()</code> và class <code>java.lang.IO</code> là tính năng chính thức của Java 25 (JEP 512).<sup class="src"><a href="https://openjdk.org/jeps/512">[JEP 512]</a></sup> Bạn sẽ dùng nó để chạy thử nhanh trong cả Phase 1.</small></p>
+
+<h2>2. Entry test</h2>
+<ol class="steps">
+  <li><b>Không tra Google, không chạy code.</b> Test đo cái bạn <i>đang có trong đầu</i>.</li>
+  <li>Không chắc thì bấm <b>"Chưa biết, bỏ qua"</b>. Đoán bừa mà trúng thì bạn bị xếp vào học rút gọn một mục mình chưa vững.</li>
+  <li>Mỗi câu có giải thích + link nguồn chính thức ngay sau khi trả lời. Đọc lướt là đủ, Day 1 trở đi sẽ học kỹ.</li>
+  <li>Cuối test: bấm <b>Copy kết quả</b> và dán vào chat. Agent sẽ chỉnh lộ trình Phase 1 theo kết quả.</li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Điểm nhóm</th><th>Đề xuất</th><th>Nghĩa là</th></tr></thead>
+<tbody>
+<tr><td>2/2</td><td><span class="verdict fast">Rút gọn</span></td><td>Chỉ đọc phần bẫy phỏng vấn + làm quiz cuối ngày. Thời gian dư dùng ôn mục yếu.</td></tr>
+<tr><td>1/2</td><td><span class="verdict normal">Bình thường</span></td><td>Học theo bài, lướt phần đã biết.</td></tr>
+<tr><td>0/2</td><td><span class="verdict deep">Học kỹ</span></td><td>Học đầy đủ, xem video bắt buộc.</td></tr>
+</tbody></table></div>
+<p class="muted"><small>Số ngày của từng mục vẫn giữ đúng như sheet. "Rút gọn" chỉ đổi cách dùng thời gian trong ngày đó.</small></p>
+
+<div id="quiz"></div>
+
+<div class="callout ask"><b>Có câu nào giải thích chưa thuyết phục?</b> Hỏi agent ngay trong chat, ví dụ "vì sao câu Integer 128 lại false?". Agent là giáo viên của bạn, hỏi bao nhiêu cũng được.</div>
+
+<h2>Nguồn chính nên đọc</h2>
+<p><a href="https://dev.java/learn/">dev.java/learn</a>: tutorial chính thức của Oracle cho Java hiện đại. Đây là nguồn đối chiếu mặc định cho cả Phase 1.</p>
+<ul class="sources">
+  <li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/index.html">Java Language Specification SE 25</a></li>
+  <li><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5">JVM Specification §2.5: Run-Time Data Areas (stack, heap)</a></li>
+  <li><a href="https://openjdk.org/projects/jdk/25/">OpenJDK, JDK 25 (GA 16/09/2025)</a></li>
+</ul>
+</main>
+
+<script src="../assets/quiz.js"></script>
+<script>
+const JLS = "https://docs.oracle.com/javase/specs/jls/se25/html/";
+const API = "https://docs.oracle.com/en/java/javase/25/docs/api/";
+Quiz.mount("#quiz", {
+  id: "phase1-entry",
+  title: "Phase 1 entry test",
+  mode: "entry",
+  groups: {
+    A: "1. Basic of OOP", B: "2–3. Encapsulation & Inheritance", C: "4. Polymorphism",
+    D: "5. Interface & Abstract", E: "6. SOLID", F: "7–11. Data type, casting, control flow",
+    G: "12. Collections", H: "13. I/O", I: "14. Generics", J: "15. Exception",
+    K: "16. String API", L: "17. JUnit", M: "18. Modern Java", N: "19. Design pattern", O: "20. Multi-threading"
+  },
+  questions: [
+    { group: "A",
+      q: "Mỗi lần tạo <code>Product</code>, constructor chạy <code>count++</code>. Tạo 3 object, dòng cuối in ra gì?",
+      code: `class Product {
+    static int count = 0;
+    Product() { count++; }
+}
+new Product(); new Product(); new Product();
+IO.println(Product.count);`,
+      options: ["<code>3</code>", "<code>1</code>", "<code>0</code>", "<code>CompileError</code>"],
+      explain: "<code>static</code> = biến thuộc về <b>class</b>, chỉ có 1 bản dùng chung cho mọi object. 3 lần <code>count++</code> đều tăng cùng 1 biến.",
+      src: [["JLS §8.3.1.1 static fields", JLS + "jls-8.html#jls-8.3.1.1"]] },
+    { group: "A",
+      q: "Trong method, chạy <code>Product p = new Product();</code>. Object và biến <code>p</code> nằm ở đâu?",
+      options: ["Object ở heap, biến p ở stack", "Object ở stack, biến p ở heap", "Cả object và p đều ở heap", "Cả object và p đều ở stack"],
+      explain: "Mọi object (và mảng) được cấp phát trên <b>heap</b>. Biến local <code>p</code> nằm trong frame của method trên <b>stack</b>, và chỉ giữ <i>tham chiếu</i> tới object.",
+      src: [["JVMS §2.5.2 Stacks", "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.2"], ["JVMS §2.5.3 Heap", "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.3"]] },
+
+    { group: "B",
+      q: "Đoạn code sau vi phạm encapsulation ở chỗ nào?",
+      code: `class Cart {
+    private List<Item> items = new ArrayList<>();
+    public List<Item> getItems() { return items; }
+}`,
+      options: ["Caller có thể sửa list bên trong", "Code sẽ không compile vì field private", "getItems() trả về bản sao của list", "List sẽ luôn rỗng khi gọi get"],
+      explain: "<code>private</code> chỉ chặn truy cập <i>tên field</i>. Getter trả về chính tham chiếu tới list, nên caller gọi <code>cart.getItems().clear()</code> là phá được dữ liệu của Cart. Cách sửa: trả về <code>List.copyOf(items)</code> hoặc một view chỉ đọc.",
+      src: [["dev.java: Encapsulation / access control", "https://dev.java/learn/classes-objects/creating-classes/"]] },
+    { group: "B",
+      q: "<code>new DigitalProduct()</code> in ra gì?",
+      code: `class Product {
+    Product() { IO.print("P"); }
+}
+class DigitalProduct extends Product {
+    DigitalProduct() { IO.print("D"); }
+}`,
+      options: ["<code>PD</code>", "<code>DP</code>", "<code>D</code>", "<code>P</code>"],
+      explain: "Nếu constructor không tự gọi <code>this(…)</code>/<code>super(…)</code>, compiler tự chèn <code>super()</code>. Constructor cha chạy xong rồi mới đến phần còn lại của constructor con.",
+      src: [["JLS §8.8.7 Constructor body", JLS + "jls-8.html#jls-8.8.7"]] },
+
+    { group: "C",
+      q: "In ra gì?",
+      code: `class Payment { String name() { return "Payment"; } }
+class CardPayment extends Payment {
+    @Override String name() { return "Card"; }
+}
+Payment p = new CardPayment();
+IO.println(p.name());`,
+      options: ["<code>Card</code>", "<code>Payment</code>", "<code>CompileError</code>", "<code>ClassCastException</code>"],
+      explain: "<b>Overriding</b> được chọn lúc <b>runtime</b> theo kiểu thật của object (CardPayment), không theo kiểu biến (Payment). Cơ chế này gọi là dynamic dispatch.",
+      src: [["JLS §15.12.4.4", JLS + "jls-15.html#jls-15.12.4.4"]] },
+    { group: "C",
+      q: "Hai method <b>overload</b> cùng tên. Gọi <code>print(x)</code> in ra gì?",
+      code: `void print(Object o) { IO.println("Object"); }
+void print(String s) { IO.println("String"); }
+
+Object x = "hi";
+print(x);`,
+      options: ["<code>Object</code>", "<code>String</code>", "<code>CompileError</code>", "<code>AmbiguityError</code>"],
+      explain: "<b>Overloading</b> được chọn lúc <b>compile</b> theo kiểu khai báo của biến. <code>x</code> khai báo là <code>Object</code>, nên compiler chọn <code>print(Object)</code>, dù lúc chạy x là String. Đây là bẫy kinh điển: overriding thì chọn lúc runtime, overloading thì chọn lúc compile.",
+      src: [["JLS §15.12.2 Compile-time method selection", JLS + "jls-15.html#jls-15.12.2"]] },
+
+    { group: "D",
+      q: "Câu nào <b>đúng</b> với Java hiện đại (8+)?",
+      options: ["Interface có thể có default method có thân", "Abstract class không thể có constructor nào cả", "Một class có thể extends hai abstract class", "Field trong interface mặc định là private static"],
+      explain: "Từ Java 8, interface có <code>default</code> method. Abstract class <i>có</i> constructor (subclass gọi qua <code>super</code>). Java chỉ cho extends 1 class. Field trong interface mặc định là <code>public static final</code>.",
+      src: [["JLS §9.4 Method declarations", JLS + "jls-9.html#jls-9.4"], ["JLS §9.3 Field declarations", JLS + "jls-9.html#jls-9.3"]] },
+    { group: "D",
+      q: "Interface <code>A</code> và <code>B</code> đều có <code>default void hello()</code>. <code>class C implements A, B {}</code> không override <code>hello()</code>. Chuyện gì xảy ra?",
+      options: ["Lỗi compile, class phải override hello() để chọn", "Chạy hello() của interface A khai báo trước", "Chạy hello() của interface B khai báo sau", "Lỗi runtime khi gọi hello() lần đầu tiên"],
+      explain: "Đây là \"diamond problem\" của interface. Java bắt bạn tự giải quyết: override <code>hello()</code> trong C, có thể gọi <code>A.super.hello()</code>.",
+      src: [["JLS §8.4.8.4", JLS + "jls-8.html#jls-8.4.8.4"]] },
+
+    { group: "E",
+      q: "<code>OrderService.pay()</code> có chuỗi <code>if (type == CARD) … else if (type == MOMO) …</code>. Thêm VNPay thì phải sửa method này. Vi phạm nguyên tắc nào?",
+      options: ["OCP", "LSP", "ISP", "SRP"],
+      explain: "<b>OCP</b> = Open/Closed Principle: <i>mở để mở rộng, đóng để sửa</i>. Thêm loại thanh toán mới nên là thêm 1 class <code>VnPayPayment implements Payment</code>, không phải sửa code cũ.",
+      src: [["Robert C. Martin: Principles of OOD", "http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod"]] },
+    { group: "E",
+      q: "Bên trong <code>OrderService</code> có dòng <code>this.repo = new PostgresOrderRepository();</code>. Vi phạm nguyên tắc nào rõ nhất?",
+      options: ["DIP", "LSP", "ISP", "OCP"],
+      explain: "<b>DIP</b> = Dependency Inversion Principle. Module cấp cao (OrderService) phụ thuộc trực tiếp vào chi tiết cấp thấp (Postgres). DIP: cả hai nên phụ thuộc vào abstraction <code>OrderRepository</code>, và implementation được <i>inject</i> từ ngoài vào. Giống NestJS: inject qua constructor.",
+      src: [["Robert C. Martin: Principles of OOD", "http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod"]] },
+
+    { group: "F",
+      q: "In ra gì?",
+      code: `int a = 7 / 2;
+double b = 7 / 2;
+IO.println(a + " " + b);`,
+      options: ["<code>3 3.0</code>", "<code>3 3.5</code>", "<code>3.5 3.5</code>", "<code>4 3.5</code>"],
+      explain: "<code>7 / 2</code> là phép chia <b>int</b>, kết quả 3. Sau đó 3 mới được <i>widening</i> thành 3.0 khi gán vào double. TS chỉ có <code>number</code> nên ra 3.5. Đây là khác biệt lớn.",
+      src: [["JLS §15.17.2 Division", JLS + "jls-15.html#jls-15.17.2"]] },
+    { group: "F",
+      q: "In ra gì (JVM cấu hình mặc định)?",
+      code: `Integer x = 127, y = 127;
+Integer m = 128, n = 128;
+IO.println((x == y) + " " + (m == n));`,
+      options: ["<code>true false</code>", "<code>true true</code>", "<code>false false</code>", "<code>false true</code>"],
+      explain: "Autoboxing giá trị trong khoảng −128..127 luôn trả về <i>cùng 1 object</i> (cache). 128 nằm ngoài cache nên tạo 2 object khác nhau, và <code>==</code> so sánh <b>tham chiếu</b>. Bài học: so sánh wrapper thì dùng <code>equals</code>.",
+      src: [["JLS §5.1.7 Boxing conversion", JLS + "jls-5.html#jls-5.1.7"]] },
+
+    { group: "G",
+      q: "<code>Product</code> override <code>equals()</code> (so theo id) nhưng <b>không</b> override <code>hashCode()</code>. Thêm 2 product cùng id vào <code>HashSet</code>. Điều gì có thể xảy ra?",
+      options: ["set.size() có thể là 2 dù equals true", "set.size() luôn luôn là 1 nhờ equals đúng", "Lỗi compile vì class thiếu hashCode() bắt buộc", "Ném exception khi add phần tử thứ hai"],
+      explain: "HashSet tìm <b>bucket theo hashCode trước</b>, rồi mới gọi equals trong bucket đó. hashCode mặc định khác nhau nên 2 object rơi vào 2 bucket, và equals không bao giờ được gọi. Contract: <code>a.equals(b)</code> thì bắt buộc <code>a.hashCode() == b.hashCode()</code>.",
+      src: [["Javadoc Object.hashCode()", API + "java.base/java/lang/Object.html#hashCode()"]] },
+    { group: "G",
+      q: "Cần lưu danh sách <b>tag</b> của sản phẩm: không trùng, luôn sắp xếp theo alphabet. Chọn collection nào?",
+      options: ["<code>TreeSet</code>", "<code>HashSet</code>", "<code>ArrayList</code>", "<code>LinkedList</code>"],
+      explain: "<code>Set</code> đảm bảo không trùng. <code>TreeSet</code> giữ phần tử theo thứ tự tự nhiên (hoặc Comparator), dùng cây đỏ-đen nên add/contains là O(log n). <code>HashSet</code> thì không có thứ tự.",
+      src: [["Javadoc TreeSet", API + "java.base/java/util/TreeSet.html"]] },
+
+    { group: "H",
+      q: "Vì sao thường bọc <code>FileInputStream</code> bằng <code>BufferedInputStream</code>?",
+      options: ["Giảm số lần đọc trực tiếp từ ổ đĩa", "Để đọc được file nhị phân thay vì text", "Để tự động đóng file khi đọc xong hết", "Để mã hoá dữ liệu trước khi ghi xuống"],
+      explain: "BufferedInputStream giữ một mảng đệm bên trong và nạp <i>nhiều byte một lần</i> từ stream gốc. Mỗi lần <code>read()</code> lấy từ RAM thay vì gọi xuống OS.",
+      src: [["Javadoc BufferedInputStream", API + "java.base/java/io/BufferedInputStream.html"]] },
+    { group: "H",
+      q: "Field <code>transient String cardNumber</code> trong object <code>Payment</code>. Sau khi serialize rồi deserialize, field này có giá trị gì?",
+      options: ["Nhận giá trị mặc định như null hoặc 0", "Giữ nguyên giá trị cũ lúc được ghi xuống", "Ném NotSerializableException ngay khi đọc object đó lên lại", "Lỗi compile vì transient không dùng được với field"],
+      explain: "<code>transient</code> = \"đừng ghi field này\". Khi đọc lại, field nhận giá trị mặc định (<code>null</code>). Hay dùng cho dữ liệu nhạy cảm hoặc dữ liệu tính lại được.",
+      src: [["Java Object Serialization Spec §1.5", "https://docs.oracle.com/en/java/javase/25/docs/specs/serialization/serial-arch.html#defining-serializable-fields-for-a-class"]] },
+
+    { group: "I",
+      q: "Dòng này có compile không?",
+      code: `List<Number> nums = new ArrayList<Integer>();`,
+      options: ["Lỗi lúc compile", "Chạy bình thường", "Lỗi runtime ClassCast", "Chỉ warning unchecked"],
+      explain: "Generics trong Java là <b>invariant</b>: <code>Integer</code> là con của <code>Number</code>, nhưng <code>List&lt;Integer&gt;</code> <i>không</i> là con của <code>List&lt;Number&gt;</code>. Nếu cho phép thì có thể add Double vào list Integer. Muốn \"list của số bất kỳ\" thì dùng <code>List&lt;? extends Number&gt;</code>. TS ngược lại: array là covariant (kém an toàn hơn).",
+      src: [["Oracle Tutorial: Generics, Inheritance, and Subtypes", "https://docs.oracle.com/javase/tutorial/java/generics/inheritance.html"]] },
+    { group: "I",
+      q: "In ra gì?",
+      code: `var a = new ArrayList<String>();
+var b = new ArrayList<Integer>();
+IO.println(a.getClass() == b.getClass());`,
+      options: ["<code>true</code>", "<code>false</code>", "<code>CompileError</code>", "<code>ClassCastException</code>"],
+      explain: "<b>Type erasure</b>: thông tin <code>&lt;String&gt;</code>/<code>&lt;Integer&gt;</code> chỉ tồn tại lúc compile. Lúc chạy, cả hai đều là <code>ArrayList</code>. Giống TS: type biến mất sau khi compile.",
+      src: [["dev.java: Type erasure", "https://dev.java/learn/generics/type-erasure/"]] },
+
+    { group: "J",
+      q: "Exception nào là <b>checked</b> (compiler bắt bạn phải catch hoặc khai báo <code>throws</code>)?",
+      options: ["<code>IOException</code>", "<code>NullPointerException</code>", "<code>IllegalArgumentException</code>", "<code>ArithmeticException</code>"],
+      explain: "Checked = các lớp con của <code>Exception</code> mà <i>không</i> thuộc <code>RuntimeException</code>. Ba lựa chọn còn lại đều là <code>RuntimeException</code> (unchecked). TS không có khái niệm này.",
+      src: [["JLS §11.1.1 Kinds of exceptions", JLS + "jls-11.html#jls-11.1.1"]] },
+    { group: "J",
+      q: "<code>f()</code> trả về gì?",
+      code: `static int f() {
+    try { return 1; }
+    finally { return 2; }
+}`,
+      options: ["<code>2</code>", "<code>1</code>", "<code>CompileError</code>", "<code>Exception</code>"],
+      explain: "<code>finally</code> luôn chạy. Nếu finally tự <code>return</code>, nó <i>đè</i> lên kết quả của try (và nuốt luôn exception nếu có). Vì vậy không bao giờ return trong finally.",
+      src: [["JLS §14.20.2 try-finally", JLS + "jls-14.html#jls-14.20.2"]] },
+
+    { group: "K",
+      q: "In ra gì?",
+      code: `String a = "hi";
+String b = "hi";
+String c = new String("hi");
+IO.println((a == b) + " " + (a == c) + " " + a.equals(c));`,
+      options: ["<code>true false true</code>", "<code>true true true</code>", "<code>false false true</code>", "<code>true false false</code>"],
+      explain: "String literal được <b>intern</b>: <code>a</code> và <code>b</code> trỏ cùng 1 object trong string pool. <code>new String</code> luôn tạo object mới. <code>==</code> so tham chiếu, <code>equals</code> so nội dung.",
+      src: [["JLS §3.10.5 String literals", JLS + "jls-3.html#jls-3.10.5"]] },
+    { group: "K",
+      q: "Ghép chuỗi trong vòng lặp 10.000 lần, <b>1 thread</b>. Nên dùng gì?",
+      options: ["<code>StringBuilder</code>", "<code>StringBuffer</code>", "<code>String.concat</code>", "<code>CharSequence</code>"],
+      explain: "<code>String</code> là immutable: mỗi lần <code>+=</code> hay <code>concat</code> trong vòng lặp tạo object mới. <code>StringBuffer</code> có <code>synchronized</code> (thread-safe nhưng chậm hơn). 1 thread thì Javadoc khuyên dùng <code>StringBuilder</code>.",
+      src: [["Javadoc StringBuilder", API + "java.base/java/lang/StringBuilder.html"]] },
+
+    { group: "L",
+      q: "Trong JUnit (Jupiter), annotation nào đánh dấu một method là test?",
+      options: ["<code>@Test</code>", "<code>@Case</code>", "<code>@Run</code>", "<code>@Check</code>"],
+      explain: "<code>@Test</code> từ <code>org.junit.jupiter.api</code>. Tương đương <code>it(...)</code>/<code>test(...)</code> trong Jest.",
+      src: [["JUnit User Guide: Annotations", "https://docs.junit.org/current/user-guide/#writing-tests-annotations"]] },
+    { group: "L",
+      q: "Thứ tự tham số đúng của <code>assertEquals</code> trong JUnit Jupiter là gì?",
+      options: ["expected trước, actual sau", "actual trước, expected sau", "message trước, expected sau", "thứ tự tuỳ ý"],
+      explain: "<code>assertEquals(expected, actual)</code>. Viết ngược thì test vẫn pass/fail đúng, nhưng thông báo lỗi bị đảo (\"expected 5 but was 3\" sai nghĩa). Jest thì ngược lại: <code>expect(actual).toBe(expected)</code>.",
+      src: [["JUnit Assertions Javadoc", "https://docs.junit.org/current/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html"]] },
+
+    { group: "M",
+      q: "Đoạn này in ra gì?",
+      code: `Stream.of(1, 2, 3)
+      .filter(x -> { IO.println("f" + x); return x > 1; });`,
+      options: ["Không in dòng nào", "In <code>f1, f2, f3</code>", "Chỉ in <code>f2, f3</code>", "Báo lỗi khi compile"],
+      explain: "Intermediate operation (<code>filter</code>, <code>map</code>…) là <b>lazy</b>: chỉ chạy khi có terminal operation (<code>toList()</code>, <code>forEach</code>, <code>count</code>…). Khác với <code>Array.prototype.filter</code> trong JS (chạy ngay).",
+      src: [["Javadoc java.util.stream: Stream operations", API + "java.base/java/util/stream/package-summary.html#StreamOps"]] },
+    { group: "M",
+      q: "Với <code>record Money(long amount, String currency) {}</code>, câu nào đúng?",
+      options: ["Có accessor amount(), không phải getAmount()", "Có setter setAmount() được sinh ra", "Record có thể extends class khác", "equals() so sánh theo địa chỉ"],
+      explain: "Record là class dữ liệu <b>immutable</b>: field <code>final</code>, accessor trùng tên component (<code>amount()</code>), tự sinh <code>equals/hashCode/toString</code> theo <i>giá trị</i>. Record ngầm extends <code>java.lang.Record</code> nên không extends được class khác.",
+      src: [["JLS §8.10 Record classes", JLS + "jls-8.html#jls-8.10"]] },
+
+    { group: "N",
+      q: "Vì sao dùng <b>Builder</b> để tạo <code>Order</code> có 10 field, phần lớn optional?",
+      options: ["Tránh constructor dài với nhiều tham số dễ nhầm", "Builder giúp tạo object nhanh hơn so với new", "Để Order tự động thread-safe mà không cần lock", "Để Order có thể kế thừa được nhiều class"],
+      explain: "Constructor 10 tham số (\"telescoping constructor\") rất dễ truyền nhầm thứ tự. Builder cho viết <code>Order.builder().customer(c).note(\"…\").build()</code>: rõ ràng, tham số optional bỏ qua được, object cuối cùng vẫn immutable.",
+      src: [["Effective Java, Item 2 (Bloch)", "https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/"]] },
+    { group: "N",
+      q: "<code>PaymentFactory.create(\"MOMO\")</code> trả về đúng implementation của <code>Payment</code> mà caller không cần biết class cụ thể. Đây là pattern nào?",
+      options: ["Factory", "Singleton", "Builder", "Observer"],
+      explain: "Factory gom logic \"tạo object nào\" vào một chỗ, caller chỉ phụ thuộc interface <code>Payment</code>. Factory thường đi kèm Open/Closed và DIP.",
+      src: [["Refactoring.Guru: Factory Method", "https://refactoring.guru/design-patterns/factory-method"]] },
+
+    { group: "O",
+      q: "2 thread, mỗi thread chạy <code>count++</code> 10.000 lần trên cùng 1 biến <code>int count</code>, không đồng bộ. Kết quả?",
+      options: ["Có thể nhỏ hơn 20000", "Luôn luôn đúng bằng 20000", "Có thể lớn hơn 20000", "Lỗi compile vì thiếu synchronized"],
+      explain: "<code>count++</code> là 3 bước: đọc, cộng, ghi. Hai thread xen kẽ nhau có thể cùng đọc một giá trị cũ, và một lần cộng bị mất (lost update). Đây là <b>race condition</b>. JS single-thread nên không có trực giác này. Phải học kỹ.",
+      src: [["dev.java: Concurrency, synchronization", "https://docs.oracle.com/javase/tutorial/essential/concurrency/interfere.html"]] },
+    { group: "O",
+      q: "Khác biệt chính giữa <code>Callable</code> và <code>Runnable</code>?",
+      options: ["Callable trả về kết quả và ném checked exception", "Runnable trả về kết quả qua phương thức Future.get()", "Callable chỉ chạy được trên main thread duy nhất", "Hai interface này giống hệt nhau, chỉ khác tên"],
+      explain: "<code>Runnable.run()</code> trả về <code>void</code> và không ném checked exception. <code>Callable&lt;V&gt;.call()</code> trả về <code>V</code> và được <code>throws Exception</code>. Submit Callable vào ExecutorService sẽ nhận <code>Future&lt;V&gt;</code>, gần giống một Promise.",
+      src: [["Javadoc Callable", API + "java.base/java/util/concurrent/Callable.html"]] }
+  ]
+});
+</script>
+</body>
+</html>

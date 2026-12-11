@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: Basic OOP</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/quiz.css">
+</head>
+<body>
+<main>
+<nav class="course-nav">
+  <a href="../reference/roadmap.html">Lộ trình</a>
+  <a href="0001-phase1-entry-test.html">← Bài 0001: Entry test</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<div class="kicker">Phase 1 · Day 1 · T2 14/12/2026 · Mục 1</div>
+<h1>Basic of OOP: chuyện gì xảy ra bên trong JVM</h1>
+<div class="meta"><span>Chế độ: <span class="verdict fast">Rút gọn</span> (entry test 2/2)</span><span>Sheet: Class, Object, Attribute, Method, Constructor, Stack &amp; Heap, Static, This</span></div>
+
+<p class="lede">Bạn đã biết OOP. Hôm nay không học lại khái niệm, mà xem <b>JVM làm gì</b> khi bạn viết <code>new</code>, <code>static</code>, <code>this</code>. Đây cũng là nền để hiểu lỗi lớn nhất trong entry test của bạn: <code>==</code> vs <code>equals</code>.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th class="num">Thời gian</th></tr></thead>
+<tbody>
+<tr><td>Đọc 5 phần dưới, làm các ô <b>"Đoán trước"</b> (chạy thử bằng <code>java Day01.java</code>)</td><td class="num">~90'</td></tr>
+<tr><td>Video (tuỳ chọn, vì đang ở chế độ rút gọn): <a href="https://www.youtube.com/watch?v=PhNMk1yOCMY">giáo.làng Bài 06, phiên bản 1</a> · <a href="https://www.youtube.com/watch?v=_GK3WoFFKUE">Telusko #26</a></td><td class="num">~30'</td></tr>
+<tr><td>Tự giải thích bằng lời + quiz cuối ngày</td><td class="num">~25'</td></tr>
+</tbody></table></div>
+
+<!-- ============ 1 ============ -->
+<h2>1. Class &amp; Object: Java khác TS ở đâu</h2>
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th class="ts">TypeScript</th><th class="java">Java</th></tr></thead>
+<tbody>
+<tr><td>Kiểu được so theo</td><td><b>Hình dạng</b> (structural): object literal nào có đủ field là hợp lệ</td><td><b>Tên</b> (nominal): phải đúng class đó, hoặc class con / class implement</td></tr>
+<tr><td>Tạo object</td><td><code>{ name: "Áo" }</code> hoặc <code>new</code></td><td>Chỉ qua <code>new</code> (hoặc method gọi <code>new</code> giúp bạn)</td></tr>
+<tr><td>Field chưa gán</td><td><code>undefined</code></td><td>Giá trị mặc định: <code>0</code>, <code>false</code>, <code>null</code></td></tr>
+<tr><td>Biến local chưa gán</td><td><code>undefined</code></td><td><b>Lỗi compile</b> nếu đọc trước khi gán</td></tr>
+<tr><td>Type lúc chạy</td><td>Bị xoá hết</td><td>Object nhớ class của nó (<code>getClass()</code>, <code>instanceof</code>)</td></tr>
+</tbody></table></div>
+<details class="predict"><summary>Đoán trước: đoạn nào compile được?</summary>
+<pre><code><span class="k">class</span> Product { <span class="k">int</span> stock; }       <span class="c">// (a) field</span>
+
+<span class="k">void</span> main() {
+    IO.println(<span class="k">new</span> Product().stock);
+    <span class="k">int</span> qty;                           <span class="c">// (b) local</span>
+    IO.println(qty);
+}</code></pre>
+<p>(a) in ra <code>0</code>, vì field luôn được gán giá trị mặc định. (b) <b>không compile</b>: <i>variable qty might not have been initialized</i>. Java bắt buộc biến local phải được gán trước khi đọc.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.12.5">[JLS §4.12.5]</a></sup></p>
+</details>
+
+<!-- ============ 2 ============ -->
+<h2>2. Stack &amp; Heap</h2>
+<figure class="diagram">
+<svg viewBox="0 0 640 250" role="img" aria-label="Stack chứa biến qty=2 và tham chiếu p, cart; heap chứa object Cart, Product và String">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <text class="label" x="20" y="22">STACK (mỗi thread 1 cái)</text>
+  <rect class="frame" x="20" y="34" width="200" height="190" rx="8"/>
+  <text class="label" x="34" y="56">frame: main()</text>
+  <text class="txt" x="34" y="92">int qty = 2</text>
+  <text class="txt" x="34" y="132">Product p  ●</text>
+  <text class="txt" x="34" y="172">Cart cart  ●</text>
+  <text class="label" x="300" y="22">HEAP (mọi thread dùng chung)</text>
+  <rect class="box" x="300" y="34" width="320" height="200" rx="8"/>
+  <rect class="obj" x="318" y="56" width="150" height="64" rx="6"/>
+  <text class="label" x="330" y="76">Product</text>
+  <text class="txt" x="330" y="96">name  ●</text>
+  <text class="txt" x="330" y="113">price 200000</text>
+  <rect class="obj" x="498" y="66" width="106" height="40" rx="6"/>
+  <text class="txt" x="512" y="91">"Áo thun"</text>
+  <rect class="obj" x="318" y="150" width="150" height="64" rx="6"/>
+  <text class="label" x="330" y="170">Cart</text>
+  <text class="txt" x="330" y="190">items ●</text>
+  <path class="arrow" d="M150,128 C240,128 250,88 316,88"/>
+  <path class="arrow" d="M150,168 C240,168 250,182 316,182"/>
+  <path class="arrow" d="M400,92 C440,92 450,86 496,86"/>
+  <path class="arrow" d="M392,186 C430,186 440,140 400,122"/>
+</svg>
+<figcaption>Biến local nằm trong frame trên stack. Biến kiểu primitive (<code>qty</code>) chứa luôn giá trị; biến kiểu reference (<code>p</code>, <code>cart</code>) chỉ chứa "địa chỉ" của object trên heap. Field <code>price</code> là primitive nhưng vẫn nằm trên heap, vì nó là một phần của object.</figcaption>
+</figure>
+
+<div class="four">
+  <div><b>Là gì</b>Hai vùng nhớ của JVM. <i>Stack</i>: frame của từng lời gọi method (biến local, tham số). <i>Heap</i>: mọi object và mảng.</div>
+  <div><b>Tại sao cần</b>Frame có vòng đời rõ ràng (method return là xoá). Object có vòng đời không đoán trước được (nhiều chỗ cùng giữ), nên phải để trên heap cho GC dọn.</div>
+  <div><b>Bên trong</b>Mỗi thread có stack riêng, heap dùng chung. GC thu hồi object khi không còn tham chiếu nào trỏ tới.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5">[JVMS §2.5]</a></sup></div>
+  <div><b>Hệ quả</b>Heap dùng chung là gốc của <b>race condition</b> (mục 20). Stack sâu vô hạn (đệ quy) thì ném <code>StackOverflowError</code>.</div>
+</div>
+
+<div class="callout ts">Giống hệt JS: object luôn được truyền bằng tham chiếu, và <b>Java luôn pass-by-value</b>. Giá trị được copy khi truyền vào method chính là cái "địa chỉ".</div>
+
+<details class="predict"><summary>Đoán trước: in ra 2 dòng gì?</summary>
+<pre><code><span class="k">class</span> Product { String name; Product(String n) { name = n; } }
+
+<span class="k">void</span> rename(Product p)  { p.name = "Áo mới"; }            <span class="c">// sửa object</span>
+<span class="k">void</span> replace(Product p) { p = <span class="k">new</span> Product("Quần"); }     <span class="c">// đổi biến local</span>
+
+<span class="k">void</span> main() {
+    <span class="k">var</span> p = <span class="k">new</span> Product("Áo");
+    rename(p);  IO.println(p.name);
+    replace(p); IO.println(p.name);
+}</code></pre>
+<p><code>Áo mới</code> rồi <code>Áo mới</code>. <code>rename</code> đi theo địa chỉ và sửa object thật. <code>replace</code> chỉ gán lại biến <code>p</code> <i>của riêng nó</i> (bản copy), nên biến <code>p</code> trong <code>main</code> không đổi.</p>
+</details>
+
+<h3>Cầu nối sang lỗ hổng của bạn: <code>==</code> vs <code>equals</code></h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th><code>a == b</code></th><th><code>a.equals(b)</code></th></tr></thead>
+<tbody>
+<tr><td>Primitive (<code>int</code>…)</td><td>So giá trị</td><td>Không gọi được</td></tr>
+<tr><td>Reference</td><td>So <b>địa chỉ</b>: hai mũi tên có chỉ cùng 1 object trên heap không?</td><td>So <b>nội dung</b>, <i>nếu</i> class đã override (String, Integer, record… có). Mặc định của Object chính là <code>==</code></td></tr>
+</tbody></table></div>
+<p>Hai câu sai trong entry test giờ giải thích được bằng sơ đồ trên. <code>Integer 128</code> và <code>new String("hi")</code> tạo ra <b>hai object khác nhau trên heap</b>, nên <code>==</code> trả về false. Day 7 (hashCode/equals) và Day 10 (String) sẽ học sâu hơn.</p>
+
+<!-- ============ 3 ============ -->
+<h2>3. Constructor: thứ tự khởi tạo</h2>
+<ol class="steps">
+  <li><code>new</code> cấp phát object trên heap, <b>mọi field = giá trị mặc định</b> (0/false/null).</li>
+  <li>Chạy phần <b>prologue</b> (code trước <code>super(…)</code>, mới có từ Java 25).</li>
+  <li>Gọi constructor cha, lặp lại từ bước 2 ở cấp cha, lên tới <code>Object</code>.</li>
+  <li>Chạy field initializer (<code>String isbn = "978-1"</code>) và khối <code>{ }</code> của class hiện tại.</li>
+  <li>Chạy phần còn lại của constructor (<b>epilogue</b>).</li>
+</ol>
+<p class="muted"><small>Không khai báo constructor nào thì compiler tự sinh <i>default constructor</i> không tham số. Khai báo 1 cái có tham số là mất default.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.8.9">[JLS §8.8.9]</a></sup></small></p>
+
+<details class="predict"><summary>Đoán trước: <code>new Book()</code> in ra gì? (bẫy kinh điển)</summary>
+<pre><code><span class="k">class</span> Product {
+    Product() { describe(); }                       <span class="c">// gọi method có thể bị override</span>
+    <span class="k">void</span> describe() { IO.println("Product"); }
+}
+<span class="k">class</span> Book <span class="k">extends</span> Product {
+    String isbn = "978-1";
+    <span class="k">@Override</span> <span class="k">void</span> describe() { IO.println("Book " + isbn); }
+}</code></pre>
+<p><code>Book null</code>. Constructor của Product (bước 3) gọi <code>describe()</code>, và dynamic dispatch chọn bản của Book. Nhưng field initializer của Book (bước 4) <b>chưa chạy</b>, nên <code>isbn</code> vẫn là <code>null</code>.</p>
+<p><b>Cách sửa trong Java 25</b> (JEP 513): gán field <i>trước</i> <code>super()</code>. Chỉ làm được với field <b>không có initializer</b>, và chỉ được gán, không được đọc <code>this</code>.<sup class="src"><a href="https://openjdk.org/jeps/513">[JEP 513]</a></sup></p>
+<pre><code><span class="k">class</span> Book <span class="k">extends</span> Product {
+    <span class="k">final</span> String isbn;
+    Book(String code) {
+        isbn = code;      <span class="c">// prologue: OK vì field không có initializer</span>
+        <span class="k">super</span>();          <span class="c">// lúc này describe() đã thấy isbn</span>
+    }
+    <span class="k">@Override</span> <span class="k">void</span> describe() { IO.println("Book " + isbn); }
+}</code></pre>
+</details>
+<div class="callout ts">TS (từ 4.6) cũng cho chạy code trước <code>super()</code> miễn là chưa đụng <code>this</code>.<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html">[TS 4.6]</a></sup> Java 25 giờ giống vậy, và còn cho <i>gán field</i> trước <code>super()</code>, điều mà TS không cho.</div>
+<div class="callout trap">Đừng gọi method có thể bị override trong constructor. Subclass sẽ thấy object "nửa vời". Đây cũng là một quy tắc trong <i>Effective Java</i> (Item 19).</div>
+
+<!-- ============ 4 ============ -->
+<h2>4. <code>static</code></h2>
+<div class="four">
+  <div><b>Là gì</b>Thành viên thuộc về <b>class</b>, không thuộc object nào. Chỉ có 1 bản, dù bạn tạo 0 hay 1 triệu object.</div>
+  <div><b>Tại sao cần</b>Hằng số (<code>static final</code>), factory/utility method (<code>Money.of(…)</code>, <code>Math.max</code>), những thứ không cần state của object.</div>
+  <div><b>Bên trong</b>Static method không có <code>this</code>. Nó được chọn <b>lúc compile</b> theo kiểu khai báo, nên <b>không override được</b>, chỉ có thể bị <i>hide</i> (che).<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.2">[JLS §8.4.8.2]</a></sup></div>
+  <div><b>Không dùng khi</b>Cần state thay đổi dùng chung (vd: giỏ hàng toàn cục). Nó khó test, và không thread-safe. Ở Phase 3, Spring giải quyết bằng <i>singleton bean</i> được inject, không dùng <code>static</code>.</div>
+</div>
+<details class="predict"><summary>Đoán trước: in ra gì?</summary>
+<pre><code><span class="k">class</span> Payment     { <span class="k">static</span> String type() { <span class="k">return</span> "Payment"; } }
+<span class="k">class</span> CardPayment <span class="k">extends</span> Payment { <span class="k">static</span> String type() { <span class="k">return</span> "Card"; } }
+
+Payment p = <span class="k">new</span> CardPayment();
+IO.println(p.type());</code></pre>
+<p><code>Payment</code>. Static được chọn theo kiểu khai báo <code>Payment</code>, không theo object thật. Nếu bỏ <code>static</code> ở cả 2 method thì kết quả là <code>Card</code> (overriding). Java cho gọi static qua biến (<code>p.type()</code>) nhưng IDE sẽ cảnh báo, vì cách viết này dễ gây hiểu nhầm như trên. TS thì không cho gọi static qua instance.</p>
+</details>
+
+<!-- ============ 5 ============ -->
+<h2>5. <code>this</code></h2>
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th class="ts">JS / TS</th><th class="java">Java</th></tr></thead>
+<tbody>
+<tr><td><code>this</code> trỏ vào đâu</td><td>Tuỳ <b>cách gọi</b>: truyền <code>obj.method</code> làm callback là mất <code>this</code>, phải <code>.bind</code> hoặc dùng arrow function</td><td><b>Luôn</b> là object hiện tại. Không bao giờ "mất" <code>this</code></td></tr>
+<tr><td><code>this</code> trong lambda / arrow</td><td>Lấy từ ngữ cảnh bao ngoài</td><td>Giống JS: lambda dùng <code>this</code> của ngữ cảnh bao ngoài<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.27.2">[JLS §15.27.2]</a></sup></td></tr>
+<tr><td>Trong static method</td><td>Là chính class</td><td><b>Không có</b> <code>this</code>, viết vào là lỗi compile</td></tr>
+</tbody></table></div>
+<p>Ba cách dùng hay gặp: (1) <code>this.name = name</code> để phân biệt field với tham số; (2) <code>this(…)</code> để gọi constructor khác trong cùng class; (3) truyền chính object đi, vd: <code>cart.add(this)</code>.</p>
+
+<!-- ============ Outcome ============ -->
+<h2>Outcome: tự kiểm tra</h2>
+<p>Cột Outcome trong sheet chỉ ghi "Understand more on OOP". Với bạn, như vậy nghĩa là trả lời trôi chảy được các câu phỏng vấn sau:</p>
+<ul>
+  <li>Object và biến tham chiếu nằm ở đâu? Field kiểu <code>int</code> nằm ở đâu?</li>
+  <li>Java là pass-by-value hay pass-by-reference? Chứng minh bằng ví dụ.</li>
+  <li>Thứ tự khởi tạo khi <code>new</code> một subclass? Vì sao không nên gọi method override được trong constructor?</li>
+  <li>Static method có override được không? <code>p.type()</code> ở phần 4 in ra gì, vì sao?</li>
+  <li>Vì sao Java không có vấn đề "mất <code>this</code>" như JS?</li>
+</ul>
+
+<h3>Giải thích bằng lời của bạn</h3>
+<p class="muted"><small>Viết ngắn, như đang giải thích cho một dev frontend khác. Copy rồi dán vào chat, agent sẽ chấm và chỉ chỗ còn hổng.</small></p>
+<div id="explain"></div>
+
+<h2>Quiz cuối ngày</h2>
+<p class="muted"><small>6 câu của hôm nay + 2 câu ôn lại từ entry test (luyện nhớ lại có giãn cách).</small></p>
+<div id="quiz"></div>
+
+<div class="callout ask"><b>Chỗ nào chưa rõ?</b> Hỏi agent trong chat, vd: "sao <code>replace(p)</code> không đổi được p?", hoặc "JEP 513 khác gì TS?". Sau khi làm quiz, dán kết quả vào chat để agent viết report ngày 14/12.</div>
+
+<h2>Nguồn chính</h2>
+<p><a href="https://dev.java/learn/classes-objects/">dev.java: Classes and Objects</a>: tutorial chính thức, đọc phần "Creating Objects" và "Using the this Keyword".</p>
+<ul class="sources">
+  <li><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5">JVMS §2.5: Run-Time Data Areas</a></li>
+  <li><a href="https://openjdk.org/jeps/513">JEP 513: Flexible Constructor Bodies (Java 25)</a></li>
+  <li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.8">JLS §8.8: Constructor Declarations</a></li>
+</ul>
+</main>
+
+<script src="../assets/explain.js"></script>
+<script src="../assets/quiz.js"></script>
+<script>
+Explain.mount("#explain", {
+  id: "day01",
+  topic: "Stack & Heap + reference",
+  prompts: ["Là gì?", "Tại sao JVM cần 2 vùng nhớ?", "Bên trong: chuyện gì xảy ra khi chạy Product p = new Product()?", "Hệ quả: vì sao == trên hai object có cùng nội dung có thể trả về false?"]
+});
+
+const JLS = "https://docs.oracle.com/javase/specs/jls/se25/html/";
+Quiz.mount("#quiz", {
+  id: "day01-quiz",
+  title: "Day 1 quiz (14/12)",
+  mode: "daily",
+  groups: { D1: "Day 1: Basic OOP", R: "Ôn tập entry test" },
+  questions: [
+    { group: "D1",
+      q: "Field <code>int price</code> của một object <code>Product</code> nằm ở đâu?",
+      options: ["Trên heap, bên trong object", "Trên stack, trong frame method", "Trong string pool của JVM", "Trên stack của thread main"],
+      explain: "Field là một phần của object, mà object luôn nằm trên heap. Chỉ <i>biến local</i> mới nằm trong frame trên stack.",
+      src: [["JVMS §2.5.3", "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.3"]] },
+    { group: "D1",
+      q: "<code>void reset(Cart c) { c = new Cart(); }</code>. Gọi <code>reset(cart)</code> xong, biến <code>cart</code> ở chỗ gọi:",
+      options: ["Vẫn trỏ tới object cũ", "Trỏ tới object Cart mới", "Bị gán lại thành null", "Báo lỗi khi compile code"],
+      explain: "Java luôn pass-by-value. <code>c</code> là bản copy của địa chỉ, gán lại <code>c</code> không ảnh hưởng gì tới biến của caller.",
+      src: [["JLS §8.4.1 (tham số là biến mới)", JLS + "jls-8.html#jls-8.4.1"]] },
+    { group: "D1",
+      q: "Class <code>Order</code> chỉ khai báo <code>Order(String id)</code>. Viết <code>new Order()</code> thì sao?",
+      options: ["Không compile được dòng này", "Tạo Order với id null", "Tạo Order với id rỗng", "Ném exception khi chạy dòng"],
+      explain: "Default constructor chỉ được sinh khi class <b>không khai báo constructor nào</b>. Khai báo 1 cái có tham số là mất bản không tham số.",
+      src: [["JLS §8.8.9", JLS + "jls-8.html#jls-8.8.9"]] },
+    { group: "D1",
+      q: "Constructor cha gọi <code>describe()</code>, subclass override <code>describe()</code> để in field <code>String sku = \"A1\"</code>. Kết quả khi <code>new</code> subclass?",
+      options: ["In ra null", "In ra A1", "Báo lỗi compile", "In chuỗi rỗng"],
+      explain: "Constructor cha chạy <i>trước</i> field initializer của subclass, nhưng dynamic dispatch vẫn gọi bản override, nên lúc đó <code>sku</code> còn là <code>null</code>.",
+      src: [["JLS §12.5", JLS + "jls-12.html#jls-12.5"]] },
+    { group: "D1",
+      q: "Java 25 (JEP 513): trước <code>super(…)</code>, bạn được làm gì?",
+      options: ["Gán field chưa có initializer", "Gọi bất kỳ method nào", "Đọc giá trị field bất kỳ", "Gán field đã có initializer"],
+      explain: "Prologue không được dùng <code>this</code>, với một ngoại lệ: được <i>gán</i> field khai báo trong cùng class mà field đó không có initializer.",
+      src: [["JEP 513", "https://openjdk.org/jeps/513"]] },
+    { group: "D1",
+      q: "Vì sao static method <b>không</b> override được?",
+      options: ["Được chọn lúc compile theo kiểu khai báo", "Vì static method luôn được đánh dấu final", "Vì JVM cấm khai báo static method trong subclass", "Vì static method không có tham số nào"],
+      explain: "Static method gắn với class, không có <code>this</code> nên không có dynamic dispatch. Subclass khai báo cùng chữ ký thì chỉ <i>hide</i> bản của cha.",
+      src: [["JLS §8.4.8.2 Hiding", JLS + "jls-8.html#jls-8.4.8.2"]] },
+    { group: "R",
+      q: "Ôn: <code>Integer a = 1000, b = 1000;</code> thì <code>a == b</code> (JVM mặc định) là gì, và vì sao?",
+      options: ["false, hai object khác nhau", "true, cùng giá trị 1000", "true, nhờ có Integer cache", "Lỗi compile vì so wrapper"],
+      explain: "Cache chỉ bảo đảm cho khoảng −128..127. 1000 ra hai object khác nhau trên heap, mà <code>==</code> thì so địa chỉ. Muốn so giá trị wrapper, dùng <code>equals</code>.",
+      src: [["JLS §5.1.7", JLS + "jls-5.html#jls-5.1.7"]] },
+    { group: "R",
+      q: "Ôn: <code>String s = \"sale\"; String t = new String(\"sale\");</code> thì <code>s == t</code> là gì?",
+      options: ["<code>false</code>", "<code>true</code>", "<code>CompileError</code>", "<code>RuntimeError</code>"],
+      explain: "<code>new</code> <b>luôn</b> tạo object mới trên heap, khác object literal trong string pool. <code>s.equals(t)</code> mới là <code>true</code>.",
+      src: [["JLS §15.9.4 (new tạo object mới)", JLS + "jls-15.html#jls-15.9.4"]] }
+  ]
+});
+</script>
+</body>
+</html>

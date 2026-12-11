@@ -1,0 +1,137 @@
+/* Java Backend course: shared stylesheet. Every lesson and reference page links this file. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --bg: #fffdf8;
+  --surface: #f6f2e9;
+  --ink: #1f1d1a;
+  --muted: #6b665d;
+  --rule: #e3ddd0;
+  --accent: #b3471d;      /* Java-ish orange-red */
+  --accent-soft: #f7e3d8;
+  --ts: #2b5ea7;          /* TypeScript blue */
+  --ts-soft: #e1eaf7;
+  --ok: #2f7a3f;
+  --ok-soft: #e0f0e3;
+  --bad: #a3262a;
+  --bad-soft: #f6dedf;
+  --warn: #8a6100;
+  --warn-soft: #fbefcf;
+  --code-bg: #f3efe6;
+  --serif: "Source Serif 4", Charter, Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --measure: 46rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171614; --surface: #211f1c; --ink: #ece7dd; --muted: #a39d92; --rule: #37332d;
+    --accent: #ef8a5c; --accent-soft: #3a2519; --ts: #7fa8e6; --ts-soft: #1c2738;
+    --ok: #7ccc8b; --ok-soft: #1b2e20; --bad: #f08a8d; --bad-soft: #3a1c1e;
+    --warn: #e6c060; --warn-soft: #332a12; --code-bg: #1f1d1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171614; --surface: #211f1c; --ink: #ece7dd; --muted: #a39d92; --rule: #37332d;
+  --accent: #ef8a5c; --accent-soft: #3a2519; --ts: #7fa8e6; --ts-soft: #1c2738;
+  --ok: #7ccc8b; --ok-soft: #1b2e20; --bad: #f08a8d; --bad-soft: #3a1c1e;
+  --warn: #e6c060; --warn-soft: #332a12; --code-bg: #1f1d1a;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.6 var(--serif);
+}
+main { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 16px 5rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+h1, h2, h3 { font-family: var(--sans); line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; margin: 0.2rem 0 0.6rem; }
+h2 { font-size: 1.3rem; margin: 2.8rem 0 0.8rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+p { margin: 0.6rem 0; }
+small, .muted { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* Header */
+.kicker { font: 600 0.78rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.meta { font: 0.85rem/1.5 var(--sans); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.lede { font-size: 1.15rem; color: var(--ink); margin: 1rem 0 1.5rem; }
+
+/* Course navigation */
+nav.course-nav { font: 0.85rem var(--sans); display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+nav.course-nav a { text-decoration: none; }
+
+/* Code */
+code, pre { font-family: var(--mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; line-height: 1.5; }
+pre .c { color: var(--muted); font-style: italic; }   /* comment span */
+pre .k { color: var(--accent); font-weight: 600; }    /* keyword span */
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font: 0.9rem/1.45 var(--sans); }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; background: var(--surface); }
+table.compare th.ts { color: var(--ts); }
+table.compare th.java { color: var(--accent); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Concept block: 4 questions */
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1rem 0; }
+.four > div { background: var(--surface); border-radius: 8px; padding: 0.7rem 0.9rem; font: 0.92rem/1.5 var(--sans); }
+.four b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.2rem; }
+@media (max-width: 560px) { .four { grid-template-columns: 1fr; } }
+
+/* Callouts */
+.callout { border-left: 4px solid var(--rule); background: var(--surface); padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin: 1.2rem 0; font: 0.95rem/1.55 var(--sans); }
+.callout > :first-child { margin-top: 0; } .callout > :last-child { margin-bottom: 0; }
+.callout.trap { border-color: var(--bad); background: var(--bad-soft); }
+.callout.trap::before { content: "Bẫy phỏng vấn"; display: block; font-weight: 600; color: var(--bad); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+.callout.ts { border-color: var(--ts); background: var(--ts-soft); }
+.callout.ts::before { content: "TypeScript / NestJS ↔ Java"; display: block; font-weight: 600; color: var(--ts); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+.callout.note { border-color: var(--warn); background: var(--warn-soft); }
+.callout.ask { border-color: var(--accent); background: var(--accent-soft); }
+
+/* "Đoán trước khi chạy" */
+details.predict { border: 1px dashed var(--rule); border-radius: 8px; padding: 0.6rem 0.9rem; margin: 0.8rem 0; font-family: var(--sans); font-size: 0.92rem; }
+details.predict summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+
+/* Video list */
+ul.videos { list-style: none; padding: 0; margin: 0.8rem 0; font: 0.92rem/1.5 var(--sans); }
+ul.videos li { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); display: flex; gap: 0.6rem; align-items: baseline; }
+.tag { font: 600 0.7rem/1 var(--sans); padding: 0.25rem 0.45rem; border-radius: 4px; white-space: nowrap; background: var(--surface); color: var(--muted); border: 1px solid var(--rule); }
+.tag.must { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+/* Citations */
+sup.src a { font: 0.7rem var(--sans); text-decoration: none; }
+.sources { font: 0.85rem/1.5 var(--sans); color: var(--muted); }
+.sources li { margin: 0.2rem 0; }
+
+/* Steps */
+ol.steps { font: 0.95rem/1.6 var(--sans); padding-left: 1.3rem; }
+ol.steps li { margin: 0.4rem 0; }
+
+/* Print */
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  nav.course-nav, .no-print, .quiz-controls { display: none !important; }
+  pre, .callout, .four > div, table { break-inside: avoid; }
+  a { color: inherit; }
+  h2 { break-after: avoid; }
+}
+
+/* Inline SVG diagrams */
+figure.diagram { margin: 1.2rem 0; }
+figure.diagram svg { width: 100%; height: auto; display: block; }
+figure.diagram figcaption { font: 0.82rem/1.4 var(--sans); color: var(--muted); margin-top: 0.4rem; }
+.diagram .box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.diagram .frame { fill: var(--ts-soft); stroke: var(--ts); stroke-width: 1.5; }
+.diagram .obj { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.diagram .label { font: 600 13px var(--sans); fill: var(--muted); }
+.diagram .txt { font: 13px var(--mono); fill: var(--ink); }
+.diagram .arrow { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+.diagram .arrowhead { fill: var(--accent); }
