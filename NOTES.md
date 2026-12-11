@@ -10,12 +10,13 @@
 - Java 25 / Spring Boot 4. Cấm cú pháp lỗi thời trừ khi ghi rõ "chỉ để đọc code cũ".
 - Mỗi bài ghi rõ **video số mấy** (TITV "Java NN", giáo.làng "Bài NN phiên bản 1", Telusko "#NN"), không bắt xem cả playlist.
 - Cuối ngày: quiz ngắn (dùng `assets/quiz.js`). Đầu phase: entry test → nhóm nào "vững" thì học rút gọn.
-- Claim chưa chắc → kiểm chứng ở JLS / JVMS / dev.java / Javadoc / docs Spring và gắn link.
+- **TUYỆT ĐỐI KHÔNG viết theo trí nhớ** (user nhắc 11/12/2026). Mọi claim, số section, số Item, hành vi TS… đều phải mở nguồn chính và tìm thấy câu tương ứng. Mọi đoạn code phải chạy thật trên JDK 25, output dán đúng như kết quả chạy. Không kiểm chứng được thì ghi "chưa kiểm chứng" hoặc bỏ.
 
 ## Daily workflow
 1. Mở bài học của ngày (`lessons/NNNN-*.html`) → xem video được chỉ định → làm "đoán rồi chạy".
 2. Quiz cuối bài → bấm "Copy kết quả" → dán lại cho agent.
 3. Agent viết `report/YYYY-MM-DD/report-vi.md` + `report-en.md` (template bên dưới), cập nhật learning-records.
+4. Cập nhật Google Sheet: tick cột **Done?** (F) của mục đã xong, ghi ngắn vào cột **Note** (G) bằng tiếng Anh (ngày xong, điểm quiz, chỗ cần ôn). Mục học dở thì chỉ ghi Note, chưa tick.
 
 ## Report template (gọn, cho manager)
 ```
@@ -46,3 +47,19 @@ Bản EN: cùng cấu trúc, dịch sát.
 - Ngày "rút gọn" vẫn giữ đúng số ngày như sheet. Bài rút gọn = đào sâu "bên trong JVM" + bẫy phỏng vấn + cầu nối sang mục yếu (vd D1 nối sang == vs equals).
 - Hỏi user: (1) có muốn dồn thời gian dư của D1–D6 sang mục yếu không (lệch số ngày so với sheet)? (2) 16 câu sai dồn hết ở nửa sau bài test là do không biết thật hay do mệt nên bỏ qua?
 - Mỗi bài từ D1: có ô "Giải thích bằng lời của bạn" (`assets/explain.js`) và quiz cuối ngày gồm câu của hôm nay + 2 câu ôn tập có giãn cách.
+
+## Kiểm chứng (11/12/2026)
+- Đã rà toàn bộ claim trong lesson 0001, 0002, glossary, roadmap, RESOURCES: mỗi claim khớp với một câu cụ thể trong JLS/JVMS/Javadoc/JEP/JUnit/MDN/TS docs/Spring docs. Claim nào không tìm được nguồn thì đã viết lại hoặc bỏ.
+- **CHƯA chạy thử code mẫu**: máy chưa có JDK, và lệnh tải JDK portable vào scratchpad bị chặn. Output trong các ô "Đoán trước" hiện được suy ra từ JLS, chưa phải output thật. Ngay khi có JDK 25 phải chạy hết và sửa nếu lệch.
+
+## Thay đổi lộ trình
+- 11/12/2026: user yêu cầu gộp mục 2, 3, 4, 5 vào 1 bài Day 2. D3 và D4 (16–17/12) trống, chờ user quyết định: dồn lịch lên sớm 2 ngày, hay dùng cho mục yếu.
+
+## Hàng đợi ôn tập có giãn cách (đưa vào quiz các ngày sau)
+- [~~D2~~ đã đưa vào quiz D2, D4] Gán lại tham số không đổi biến của caller (quiz D1 câu 2)
+- [~~D2~~ đã đưa vào quiz D2, D3] Static được chọn theo kiểu khai báo lúc compile (quiz D1 câu 6). Nối vào overloading ở D3
+- [~~D2~~ đã đưa vào quiz D2, D5, D10] `new String("x") == "x"` là false (đã sai 2 lần: entry câu 21, quiz D1 câu 8)
+- [D2] Thứ tự khởi tạo trong constructor (phần tự giải thích còn thiếu)
+
+## Report
+- Folder report đặt theo **ngày học thật** (vd: Day 1 học ngày 11/12 → `report/2026-12-11/`), trong report ghi rõ lịch gốc.

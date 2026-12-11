@@ -13,6 +13,7 @@
   <a href="../reference/roadmap.html">Lộ trình</a>
   <a href="0001-phase1-entry-test.html">← Bài 0001: Entry test</a>
   <a href="../reference/glossary.html">Glossary</a>
+  <a href="0003-day02-oop-pillars.html">Day 2 →</a>
 </nav>
 
 <div class="kicker">Phase 1 · Day 1 · T2 14/12/2026 · Mục 1</div>
@@ -34,11 +35,11 @@
 <div class="table-wrap"><table class="compare">
 <thead><tr><th></th><th class="ts">TypeScript</th><th class="java">Java</th></tr></thead>
 <tbody>
-<tr><td>Kiểu được so theo</td><td><b>Hình dạng</b> (structural): object literal nào có đủ field là hợp lệ</td><td><b>Tên</b> (nominal): phải đúng class đó, hoặc class con / class implement</td></tr>
+<tr><td>Kiểu được so theo</td><td><b>Hình dạng</b> (structural): object literal nào có đủ field là hợp lệ<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/type-compatibility.html">[TS]</a></sup></td><td><b>Tên</b> (nominal): phải đúng class đó, hoặc class con / class implement</td></tr>
 <tr><td>Tạo object</td><td><code>{ name: "Áo" }</code> hoặc <code>new</code></td><td>Chỉ qua <code>new</code> (hoặc method gọi <code>new</code> giúp bạn)</td></tr>
-<tr><td>Field chưa gán</td><td><code>undefined</code></td><td>Giá trị mặc định: <code>0</code>, <code>false</code>, <code>null</code></td></tr>
+<tr><td>Field chưa gán</td><td><code>undefined</code></td><td>Giá trị mặc định: <code>0</code>, <code>false</code>, <code>null</code><sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.12.5">[JLS §4.12.5]</a></sup></td></tr>
 <tr><td>Biến local chưa gán</td><td><code>undefined</code></td><td><b>Lỗi compile</b> nếu đọc trước khi gán</td></tr>
-<tr><td>Type lúc chạy</td><td>Bị xoá hết</td><td>Object nhớ class của nó (<code>getClass()</code>, <code>instanceof</code>)</td></tr>
+<tr><td>Type lúc chạy</td><td>Bị xoá hết<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types">[TS]</a></sup></td><td>Object nhớ class của nó (<code>getClass()</code>, <code>instanceof</code>)<sup class="src"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()">[Javadoc]</a></sup></td></tr>
 </tbody></table></div>
 <details class="predict"><summary>Đoán trước: đoạn nào compile được?</summary>
 <pre><code><span class="k">class</span> Product { <span class="k">int</span> stock; }       <span class="c">// (a) field</span>
@@ -84,11 +85,11 @@
 <div class="four">
   <div><b>Là gì</b>Hai vùng nhớ của JVM. <i>Stack</i>: frame của từng lời gọi method (biến local, tham số). <i>Heap</i>: mọi object và mảng.</div>
   <div><b>Tại sao cần</b>Frame có vòng đời rõ ràng (method return là xoá). Object có vòng đời không đoán trước được (nhiều chỗ cùng giữ), nên phải để trên heap cho GC dọn.</div>
-  <div><b>Bên trong</b>Mỗi thread có stack riêng, heap dùng chung. GC thu hồi object khi không còn tham chiếu nào trỏ tới.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5">[JVMS §2.5]</a></sup></div>
-  <div><b>Hệ quả</b>Heap dùng chung là gốc của <b>race condition</b> (mục 20). Stack sâu vô hạn (đệ quy) thì ném <code>StackOverflowError</code>.</div>
+  <div><b>Bên trong</b>Mỗi thread có stack riêng, heap dùng chung.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5">[JVMS §2.5]</a></sup> GC thu hồi object khi nó không còn <i>reachable</i> (không còn đường tham chiếu nào dẫn tới).<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.6">[JLS §12.6]</a></sup></div>
+  <div><b>Hệ quả</b>Heap dùng chung là gốc của <b>race condition</b> (mục 20). Stack vượt giới hạn (đệ quy quá sâu) thì JVM ném <code>StackOverflowError</code>.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.2">[JVMS §2.5.2]</a></sup></div>
 </div>
 
-<div class="callout ts">Giống hệt JS: object luôn được truyền bằng tham chiếu, và <b>Java luôn pass-by-value</b>. Giá trị được copy khi truyền vào method chính là cái "địa chỉ".</div>
+<div class="callout ts"><b>Java luôn pass-by-value</b>: khi gọi method, giá trị của đối số được copy vào một biến tham số mới.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.1">[JLS §8.4.1]</a></sup> Với object, giá trị được copy chính là cái "địa chỉ", nên hành vi giống hệt khi truyền object trong JS.</div>
 
 <details class="predict"><summary>Đoán trước: in ra 2 dòng gì?</summary>
 <pre><code><span class="k">class</span> Product { String name; Product(String n) { name = n; } }
@@ -145,7 +146,7 @@
 }</code></pre>
 </details>
 <div class="callout ts">TS (từ 4.6) cũng cho chạy code trước <code>super()</code> miễn là chưa đụng <code>this</code>.<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html">[TS 4.6]</a></sup> Java 25 giờ giống vậy, và còn cho <i>gán field</i> trước <code>super()</code>, điều mà TS không cho.</div>
-<div class="callout trap">Đừng gọi method có thể bị override trong constructor. Subclass sẽ thấy object "nửa vời". Đây cũng là một quy tắc trong <i>Effective Java</i> (Item 19).</div>
+<div class="callout trap">Đừng gọi method có thể bị override trong constructor. Subclass sẽ thấy object "nửa vời". JLS có hẳn một ví dụ cho đúng tình huống này: <a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.5">Example 12.5-2, "Dynamic Dispatch During Instance Creation"</a>.</div>
 
 <!-- ============ 4 ============ -->
 <h2>4. <code>static</code></h2>
@@ -153,7 +154,7 @@
   <div><b>Là gì</b>Thành viên thuộc về <b>class</b>, không thuộc object nào. Chỉ có 1 bản, dù bạn tạo 0 hay 1 triệu object.</div>
   <div><b>Tại sao cần</b>Hằng số (<code>static final</code>), factory/utility method (<code>Money.of(…)</code>, <code>Math.max</code>), những thứ không cần state của object.</div>
   <div><b>Bên trong</b>Static method không có <code>this</code>. Nó được chọn <b>lúc compile</b> theo kiểu khai báo, nên <b>không override được</b>, chỉ có thể bị <i>hide</i> (che).<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.2">[JLS §8.4.8.2]</a></sup></div>
-  <div><b>Không dùng khi</b>Cần state thay đổi dùng chung (vd: giỏ hàng toàn cục). Nó khó test, và không thread-safe. Ở Phase 3, Spring giải quyết bằng <i>singleton bean</i> được inject, không dùng <code>static</code>.</div>
+  <div><b>Không dùng khi</b>Cần state thay đổi dùng chung (vd: giỏ hàng toàn cục): mọi thread cùng sửa một biến, mà không có đồng bộ thì xảy ra race condition (mục 20). Ở Phase 3, Spring tạo bean với scope mặc định là <i>singleton</i><sup class="src"><a href="https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html">[Spring]</a></sup> và inject vào nơi cần dùng, thay cho <code>static</code>.</div>
 </div>
 <details class="predict"><summary>Đoán trước: in ra gì?</summary>
 <pre><code><span class="k">class</span> Payment     { <span class="k">static</span> String type() { <span class="k">return</span> "Payment"; } }
@@ -161,7 +162,7 @@
 
 Payment p = <span class="k">new</span> CardPayment();
 IO.println(p.type());</code></pre>
-<p><code>Payment</code>. Static được chọn theo kiểu khai báo <code>Payment</code>, không theo object thật. Nếu bỏ <code>static</code> ở cả 2 method thì kết quả là <code>Card</code> (overriding). Java cho gọi static qua biến (<code>p.type()</code>) nhưng IDE sẽ cảnh báo, vì cách viết này dễ gây hiểu nhầm như trên. TS thì không cho gọi static qua instance.</p>
+<p><code>Payment</code>. Static được chọn theo kiểu khai báo <code>Payment</code>, không theo object thật. Nếu bỏ <code>static</code> ở cả 2 method thì kết quả là <code>Card</code> (overriding). Java vẫn cho viết <code>p.type()</code>: biểu thức <code>p</code> được tính rồi bỏ đi, không dùng làm target.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.4.1">[JLS §15.12.4.1]</a></sup> Chính vì vậy mà cách viết này dễ gây hiểu nhầm. JS/TS thì không truy cập được static qua instance.<sup class="src"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static">[MDN]</a></sup></p>
 </details>
 
 <!-- ============ 5 ============ -->
@@ -169,9 +170,9 @@ IO.println(p.type());</code></pre>
 <div class="table-wrap"><table class="compare">
 <thead><tr><th></th><th class="ts">JS / TS</th><th class="java">Java</th></tr></thead>
 <tbody>
-<tr><td><code>this</code> trỏ vào đâu</td><td>Tuỳ <b>cách gọi</b>: truyền <code>obj.method</code> làm callback là mất <code>this</code>, phải <code>.bind</code> hoặc dùng arrow function</td><td><b>Luôn</b> là object hiện tại. Không bao giờ "mất" <code>this</code></td></tr>
-<tr><td><code>this</code> trong lambda / arrow</td><td>Lấy từ ngữ cảnh bao ngoài</td><td>Giống JS: lambda dùng <code>this</code> của ngữ cảnh bao ngoài<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.27.2">[JLS §15.27.2]</a></sup></td></tr>
-<tr><td>Trong static method</td><td>Là chính class</td><td><b>Không có</b> <code>this</code>, viết vào là lỗi compile</td></tr>
+<tr><td><code>this</code> trỏ vào đâu</td><td>Tuỳ <b>cách gọi</b>: truyền <code>obj.method</code> làm callback là mất <code>this</code>, phải <code>.bind</code> hoặc dùng arrow function<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#this-at-runtime-in-classes">[TS]</a></sup></td><td><b>Luôn</b> là object hiện tại. Không bao giờ "mất" <code>this</code></td></tr>
+<tr><td><code>this</code> trong lambda / arrow</td><td>Arrow không có <code>this</code> riêng, lấy từ ngữ cảnh bao ngoài<sup class="src"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions">[MDN]</a></sup></td><td>Giống JS: lambda dùng <code>this</code> của ngữ cảnh bao ngoài<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.27.2">[JLS §15.27.2]</a></sup></td></tr>
+<tr><td>Trong static method</td><td>–</td><td><b>Không có</b> <code>this</code>, viết vào là lỗi compile<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.8.3">[JLS §15.8.3]</a></sup></td></tr>
 </tbody></table></div>
 <p>Ba cách dùng hay gặp: (1) <code>this.name = name</code> để phân biệt field với tham số; (2) <code>this(…)</code> để gọi constructor khác trong cùng class; (3) truyền chính object đi, vd: <code>cart.add(this)</code>.</p>
 
@@ -197,7 +198,7 @@ IO.println(p.type());</code></pre>
 <div class="callout ask"><b>Chỗ nào chưa rõ?</b> Hỏi agent trong chat, vd: "sao <code>replace(p)</code> không đổi được p?", hoặc "JEP 513 khác gì TS?". Sau khi làm quiz, dán kết quả vào chat để agent viết report ngày 14/12.</div>
 
 <h2>Nguồn chính</h2>
-<p><a href="https://dev.java/learn/classes-objects/">dev.java: Classes and Objects</a>: tutorial chính thức, đọc phần "Creating Objects" và "Using the this Keyword".</p>
+<p><a href="https://dev.java/learn/classes-objects/">dev.java: Classes and Objects</a>: tutorial chính thức của Oracle về class và object.</p>
 <ul class="sources">
   <li><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5">JVMS §2.5: Run-Time Data Areas</a></li>
   <li><a href="https://openjdk.org/jeps/513">JEP 513: Flexible Constructor Bodies (Java 25)</a></li>

@@ -18,21 +18,30 @@
 <thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th><th>Ở TS/JS</th><th>Bài</th></tr></thead>
 <tbody>
 <tr><td>stack</td><td>Vùng nhớ riêng của từng thread, chứa frame của mỗi lời gọi method (biến local, tham số)</td><td>Call stack (cũng có)</td><td><a href="../lessons/0002-day01-basic-oop-inside-the-jvm.html">D1</a></td></tr>
-<tr><td>heap</td><td>Vùng nhớ dùng chung, chứa mọi object và mảng; GC dọn</td><td>Heap của V8</td><td>D1</td></tr>
+<tr><td>heap</td><td>Vùng nhớ dùng chung, chứa mọi object và mảng; GC dọn object không còn reachable</td><td>Heap của JS engine (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model">MDN</a>)</td><td>D1</td></tr>
 <tr><td>frame</td><td>Khối trên stack tạo ra mỗi khi gọi method, mất đi khi method return</td><td>Giống</td><td>D1</td></tr>
 <tr><td>reference</td><td>Giá trị "địa chỉ" trỏ tới object trên heap</td><td>Giống biến object trong JS</td><td>D1</td></tr>
-<tr><td>primitive</td><td>8 kiểu giá trị thô: <code>boolean char byte short int long float double</code></td><td><code>number</code>, <code>boolean</code>… nhưng TS chỉ có 1 kiểu số</td><td>D1, D6</td></tr>
+<tr><td>primitive</td><td>8 kiểu giá trị thô: <code>boolean char byte short int long float double</code></td><td>TS có <code>number</code> (số thực 64-bit) và <code>bigint</code>, không phân biệt int/long/double</td><td>D1, D6</td></tr>
 <tr><td>pass-by-value</td><td>Java luôn copy giá trị khi truyền tham số; với object thì copy cái reference</td><td>Giống JS</td><td>D1</td></tr>
 <tr><td>default value</td><td>Field chưa gán nhận 0 / false / null. Biến local thì <b>không</b> có giá trị mặc định</td><td><code>undefined</code></td><td>D1</td></tr>
 <tr><td>default constructor</td><td>Constructor không tham số do compiler sinh, chỉ khi class không khai báo constructor nào</td><td>Constructor rỗng ngầm định</td><td>D1</td></tr>
 <tr><td>prologue / epilogue</td><td>Phần constructor trước / sau lời gọi <code>super(…)</code>/<code>this(…)</code> (JEP 513, Java 25)</td><td>TS 4.6: code trước <code>super()</code></td><td>D1</td></tr>
 <tr><td>static</td><td>Thuộc về class, không thuộc object; chọn lúc compile; không override được</td><td><code>static</code> (tương tự)</td><td>D1</td></tr>
 <tr><td>hiding</td><td>Subclass khai báo lại static method cùng chữ ký: <i>che</i> chứ không override</td><td>–</td><td>D1</td></tr>
-<tr><td>dynamic dispatch</td><td>Chọn method override theo kiểu <b>thật</b> của object lúc runtime</td><td>Prototype chain lookup</td><td>D1, D3</td></tr>
-<tr><td>overloading</td><td>Cùng tên, khác tham số; chọn <b>lúc compile</b> theo kiểu khai báo</td><td>Overload signatures (chỉ ở mức type)</td><td>D3</td></tr>
-<tr><td>overriding</td><td>Subclass viết lại method của cha; chọn <b>lúc runtime</b></td><td>Giống</td><td>D3</td></tr>
+<tr><td>dynamic dispatch</td><td>Chọn method override theo kiểu <b>thật</b> của object lúc runtime</td><td>Gần giống: tra method theo prototype chain</td><td>D1, D2</td></tr>
+<tr><td>overloading</td><td>Cùng tên, khác tham số; chọn <b>lúc compile</b> theo kiểu khai báo</td><td>Overload signatures (chỉ ở mức type)</td><td>D2</td></tr>
+<tr><td>overriding</td><td>Subclass viết lại method của cha; chọn <b>lúc runtime</b>. Access không được hẹp hơn, không ném thêm checked exception</td><td>Giống</td><td>D2</td></tr>
 <tr><td><code>==</code> / <code>equals</code></td><td><code>==</code>: so giá trị primitive hoặc <b>địa chỉ</b> reference. <code>equals</code>: so nội dung nếu class override</td><td><code>===</code> trên object cũng so địa chỉ</td><td>D1, D7, D10</td></tr>
 <tr><td>compact source file</td><td>File <code>.java</code> chỉ có <code>void main()</code> và method/field, không cần khai báo class (JEP 512, Java 25)</td><td>Script <code>.ts</code></td><td><a href="../lessons/0001-phase1-entry-test.html">0001</a></td></tr>
+<tr><td>package access</td><td>Không ghi modifier: chỉ code cùng package truy cập được (còn gọi là package-private)</td><td>Không có; TS không ghi gì = <code>public</code></td><td><a href="../lessons/0003-day02-oop-pillars.html">D2</a></td></tr>
+<tr><td>protected</td><td>Cùng package <b>và</b> subclass (rộng hơn package access)</td><td>Chỉ class và subclass</td><td>D2</td></tr>
+<tr><td>encapsulation</td><td>Gom data và thao tác hợp lệ vào một chỗ, bên ngoài chỉ đổi state qua method giữ invariant</td><td>Giống</td><td>D2</td></tr>
+<tr><td>invariant</td><td>Quy tắc luôn đúng với state của object (vd: qty &gt; 0)</td><td>Giống</td><td>D2</td></tr>
+<tr><td>field hiding</td><td>Subclass khai báo field trùng tên: field cũ bị che, chọn theo kiểu khai báo. Field không override được</td><td>–</td><td>D2</td></tr>
+<tr><td>composition</td><td>Class <i>chứa</i> object khác thay vì <code>extends</code> nó (Cart chứa List)</td><td>Giống</td><td>D2</td></tr>
+<tr><td>upcast / downcast</td><td>Con → cha: ngầm định, không kiểm tra. Cha → con: phải viết <code>(Book) p</code>, JVM kiểm tra, sai thì <code>ClassCastException</code></td><td><code>as</code> không kiểm tra gì lúc chạy</td><td>D2</td></tr>
+<tr><td>@Override</td><td>Annotation bắt compiler xác nhận method thật sự override; viết nhầm thành overload thì báo lỗi</td><td>Từ khoá <code>override</code> (TS 4.3+, <a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html">release notes</a>)</td><td>D2</td></tr>
+<tr><td>abstract class / interface</td><td>Abstract class: 1 cha, có state. Interface: implement nhiều, chỉ có hằng số; tồn tại lúc runtime</td><td>TS interface bị xoá khi compile</td><td>D2</td></tr>
 </tbody></table></div>
 </main>
 </body>

@@ -14,7 +14,7 @@
 
 ## Knowledge: sách (tham khảo sâu)
 
-- *Effective Java* 3rd ed., Joshua Bloch: chuẩn mực về equals/hashCode, Builder, Singleton bằng enum, generics. Dùng cho: mục 12, 14, 19.
+- [*Effective Java* 3rd ed., Joshua Bloch](https://www.informit.com/store/effective-java-9780134686097): Item 2 (Builder), Item 3 (Singleton bằng private constructor hoặc enum), Item 10–11 (equals, hashCode). Đã kiểm mục lục trên trang nhà xuất bản. Dùng cho: mục 12, 19.
 - *Java Concurrency in Practice*, Goetz et al.: mục 20 Multi-threading (bản chất race condition, visibility).
 
 ## Knowledge: video (theo bảng "Video coverage" trong sheet)

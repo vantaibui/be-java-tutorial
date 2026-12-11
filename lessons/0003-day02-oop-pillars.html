@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: OOP Pillars</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/quiz.css">
+</head>
+<body>
+<main>
+<nav class="course-nav">
+  <a href="../reference/roadmap.html">Lộ trình</a>
+  <a href="0002-day01-basic-oop-inside-the-jvm.html">← Day 1</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<div class="kicker">Phase 1 · Day 2 · T3 15/12/2026 · Mục 2, 3, 4, 5</div>
+<h1>Encapsulation, Inheritance, Polymorphism, Interface: Java khác TS ở đâu</h1>
+<div class="meta"><span>Chế độ: <span class="verdict fast">Rút gọn</span> (entry test 2/2)</span><span>Sheet: access modifiers, getter/setter · extends, super, is-a, instanceof, upcast/downcast · overloading, overriding · abstract method, multiple inheritance</span></div>
+
+<p class="lede">Bạn đã vững cả 4 mục ở mức khái niệm, nên bài này chỉ đi vào những chỗ <b>Java khác TS</b>: bỏ modifier thì không phải public, cast được kiểm tra lúc chạy, field không override được, và interface tồn tại lúc runtime.</p>
+
+<div class="callout note">Máy chưa cài JDK nên các output trong bài được suy ra từ JLS. Riêng ví dụ ở phần 5 lấy nguyên từ JLS, kèm output chính thức của JLS. Cài <code>temurin@25</code> xong thì chạy lại để tự kiểm chứng.</div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th class="num">Thời gian</th></tr></thead>
+<tbody>
+<tr><td>Video bắt buộc: <a href="https://www.youtube.com/watch?v=EtTC8IZIdU0">TITV 48</a> (public/protected/private) · <a href="https://www.youtube.com/watch?v=Q8cTydJSawQ">Telusko #59</a> (upcasting/downcasting) · <a href="https://www.youtube.com/watch?v=-pTggzjl_04">TITV 46</a> (interface)</td><td class="num">~40'</td></tr>
+<tr><td>Phần 1–6 + các ô "Đoán trước"</td><td class="num">~100'</td></tr>
+<tr><td>Tự giải thích + quiz</td><td class="num">~25'</td></tr>
+</tbody></table></div>
+<p class="muted"><small>Video tuỳ chọn: <a href="https://www.youtube.com/watch?v=u2oT-qogaFI">Telusko #51</a> (this and super) · <a href="https://www.youtube.com/watch?v=htfxprhfG9I">TITV 42</a> (overriding) · <a href="https://www.youtube.com/watch?v=_uvzAWRP7Rw">TITV 43</a> (overloading) · <a href="https://www.youtube.com/watch?v=Opjbc-q8zNQ">TITV 44</a> (abstract) · <a href="https://www.youtube.com/watch?v=IPBxdGdWbH0">TITV 32</a> (get/set) · <a href="https://www.youtube.com/watch?v=BuTN5aGNoh8">giáo.làng Bài 17, phiên bản 1</a></small></p>
+
+<!-- ============ 1 ============ -->
+<h2>1. Access modifiers: Java có 4 mức, không phải 3</h2>
+<div class="table-wrap"><table class="compare">
+<thead><tr><th>Modifier</th><th>Cùng class</th><th>Cùng package</th><th>Subclass ở package khác</th><th>Mọi nơi</th></tr></thead>
+<tbody>
+<tr><td><code>public</code></td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td><code>protected</code></td><td>✔</td><td>✔ <b>(!)</b></td><td>✔</td><td>✘</td></tr>
+<tr><td><i>(không ghi gì)</i> = package access</td><td>✔</td><td>✔</td><td>✘</td><td>✘</td></tr>
+<tr><td><code>private</code></td><td>✔</td><td>✘</td><td>✘</td><td>✘</td></tr>
+</tbody></table></div>
+<p class="muted"><small>Theo JLS §6.6.1.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6.1">[JLS §6.6.1]</a></sup> Subclass ở package khác truy cập <code>protected</code> còn có thêm điều kiện chi tiết ở §6.6.2, Phase 1 chưa cần.</small></p>
+
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th class="ts">TypeScript</th><th class="java">Java</th></tr></thead>
+<tbody>
+<tr><td>Không ghi modifier</td><td><b>public</b><sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#member-visibility">[TS]</a></sup></td><td><b>package access</b>: chỉ code cùng package thấy</td></tr>
+<tr><td><code>protected</code></td><td>Class và subclass</td><td>Class, subclass, <b>và mọi class cùng package</b></td></tr>
+<tr><td><code>private</code> bị kiểm tra khi nào</td><td>Chỉ lúc type check. Chạy JS vẫn đọc được. Muốn chặn thật thì dùng <code>#field</code><sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#caveats">[TS]</a></sup></td><td>Compiler kiểm tra, và JVM kiểm tra <b>lần nữa lúc chạy</b> (vi phạm thì ném <code>IllegalAccessError</code>)<sup class="src"><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.4">[JVMS §5.4.4]</a></sup></td></tr>
+<tr><td>Object A đọc <code>private</code> của object B cùng class</td><td>Được<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#cross-instance-private-access">[TS]</a></sup></td><td>Được: <code>private</code> giới hạn theo <b>class</b>, không theo object<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6.1">[JLS §6.6.1]</a></sup></td></tr>
+</tbody></table></div>
+<div class="callout trap">Dev TS quen tay bỏ modifier và nghĩ là public. Trong Java, bỏ modifier là <b>package access</b>: code ở package khác (vd: controller gọi service) sẽ báo lỗi compile. Và <code>protected</code> không "chặt" hơn package access, mà <b>rộng hơn</b>.</div>
+
+<!-- ============ 2 ============ -->
+<h2>2. Encapsulation không phải là getter/setter</h2>
+<div class="four">
+  <div><b>Là gì</b>Gom data và các thao tác hợp lệ trên data vào một chỗ. Bên ngoài chỉ thay đổi được state qua những method <i>giữ đúng quy tắc</i> (invariant).</div>
+  <div><b>Tại sao cần</b>Quy tắc kiểu "số lượng trong giỏ &gt; 0" chỉ cần kiểm tra ở một nơi. Đổi cách lưu bên trong cũng không làm vỡ code bên ngoài.</div>
+  <div><b>Bên trong</b><code>private</code> chỉ chặn truy cập <i>bằng tên</i>. Trả ra reference tới object mutable bên trong là "rò rỉ" (đúng câu bạn trả lời đúng ở entry test).</div>
+  <div><b>Không phải</b>Getter + setter cho mọi field mà không kiểm tra gì. Như vậy chỉ là field public viết dài hơn.</div>
+</div>
+<pre><code><span class="k">public class</span> Cart {
+    <span class="k">private final</span> List&lt;CartItem&gt; items = <span class="k">new</span> ArrayList&lt;&gt;();
+
+    <span class="k">public void</span> add(Product p, <span class="k">int</span> qty) {
+        <span class="k">if</span> (qty &lt;= 0) <span class="k">throw new</span> IllegalArgumentException("qty must be > 0");
+        items.add(<span class="k">new</span> CartItem(p, qty));      <span class="c">// invariant kiểm tra tại 1 chỗ</span>
+    }
+    <span class="k">public</span> List&lt;CartItem&gt; items() {
+        <span class="k">return</span> List.copyOf(items);              <span class="c">// bản sao không sửa được</span>
+    }
+}</code></pre>
+<p class="muted"><small><code>List.copyOf</code> trả về list <i>unmodifiable</i>: gọi <code>add</code>/<code>clear</code> trên đó sẽ ném <code>UnsupportedOperationException</code>.<sup class="src"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html#unmodifiable">[Javadoc List]</a></sup></small></p>
+
+<details class="predict"><summary>Đoán trước: <code>final</code> có làm list "không đổi" không?</summary>
+<pre><code><span class="k">private final</span> List&lt;CartItem&gt; items = <span class="k">new</span> ArrayList&lt;&gt;();
+
+items.add(item);              <span class="c">// (1) ?</span>
+items = <span class="k">new</span> ArrayList&lt;&gt;();     <span class="c">// (2) ?</span></code></pre>
+<p>(1) <b>chạy bình thường</b>. (2) <b>lỗi compile</b>. <code>final</code> chỉ khoá <i>biến</i>, tức mũi tên không được trỏ sang object khác. Object ở đầu mũi tên vẫn sửa được: <i>"the state of the object may be changed … but the variable will always refer to the same object"</i>.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.12.4">[JLS §4.12.4]</a></sup> Giống <code>const arr = []</code> trong JS.<sup class="src"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const">[MDN]</a></sup></p>
+</details>
+
+<!-- ============ 3 ============ -->
+<h2>3. Inheritance: <code>extends</code>, <code>super</code>, is-a</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Quy tắc</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr><td>Một class chỉ <code>extends</code> được <b>1</b> class. Không ghi <code>extends</code> thì cha là <code>Object</code></td><td><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.1.4">JLS §8.1.4</a></td></tr>
+<tr><td>Member <code>private</code> của cha <b>không được kế thừa</b></td><td><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.2">JLS §8.2</a></td></tr>
+<tr><td>Constructor <b>không phải member, không bao giờ được kế thừa</b>. Subclass phải tự khai báo và gọi <code>super(…)</code></td><td><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.8">JLS §8.8</a></td></tr>
+<tr><td><code>super.method()</code> gọi bản của cha. <code>super(…)</code> gọi constructor cha (thứ tự khởi tạo: <a href="0002-day01-basic-oop-inside-the-jvm.html">Day 1, phần 3</a>)</td><td><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.8.7">JLS §8.8.7</a></td></tr>
+</tbody></table></div>
+
+<details class="predict"><summary>Đoán trước: đây có phải override không?</summary>
+<pre><code><span class="k">class</span> Product { <span class="k">private double</span> tax() { <span class="k">return</span> 0.1; } }
+<span class="k">class</span> Book <span class="k">extends</span> Product { <span class="k">private double</span> tax() { <span class="k">return</span> 0.0; } }</code></pre>
+<p><b>Không.</b> <code>tax()</code> của Product là private nên không được kế thừa, và Book chỉ khai báo một method <i>mới</i> trùng tên. Không có dispatch nào giữa hai method này.</p>
+</details>
+
+<h3>Khi nào <i>không</i> dùng kế thừa</h3>
+<p>Kiểm tra bằng câu "B <b>là một</b> A, ở mọi chỗ dùng A" (is-a). <code>Book</code> là một <code>Product</code>: hợp lý. <code>Cart</code> <i>là một</i> <code>ArrayList</code>? Không. Nếu viết <code>class Cart extends ArrayList&lt;CartItem&gt;</code> thì Cart thừa hưởng luôn <code>clear()</code>, <code>remove()</code>, <code>add()</code> công khai, và ai cũng có thể đi vòng qua kiểm tra <code>qty &gt; 0</code> ở phần 2. Cách đúng là Cart <b>chứa</b> một list (composition), như code ở phần 2.</p>
+<p class="muted"><small>Effective Java 3rd ed. có riêng một mục cho chuyện này: <i>Item 18: Favor composition over inheritance</i> (<a href="https://www.informit.com/store/effective-java-9780134686097">mục lục</a>).</small></p>
+
+<!-- ============ 4 ============ -->
+<h2>4. Inheritance (phần 2): upcast, downcast, <code>instanceof</code></h2>
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th>Viết</th><th>Lúc chạy</th></tr></thead>
+<tbody>
+<tr><td><b>Upcast</b> (con → cha)</td><td><code>Product p = new Book();</code> ngầm định</td><td>Không kiểm tra gì, không bao giờ ném exception<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.5">[JLS §5.1.5]</a></sup></td></tr>
+<tr><td><b>Downcast</b> (cha → con)</td><td><code>Book b = (Book) p;</code> phải viết rõ</td><td>JVM <b>kiểm tra</b>: object thật không phải Book thì ném <code>ClassCastException</code><sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.5">[JLS §5.5]</a></sup></td></tr>
+<tr><td><code>instanceof</code></td><td><code>if (p instanceof Book b) { b.isbn(); }</code></td><td>Kiểm tra và gán vào biến <code>b</code> trong một bước. <code>null instanceof X</code> luôn ra <code>false</code><sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.20.2">[JLS §15.20.2]</a></sup></td></tr>
+</tbody></table></div>
+<div class="callout ts"><code>p as Book</code> trong TS <b>không kiểm tra gì lúc chạy</b>: <i>"type assertions are removed by the compiler and won't affect the runtime behavior"</i>.<sup class="src"><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions">[TS]</a></sup> Ép sai thì đến lúc gọi method mới vỡ. Java ép sai là nổ ngay tại dòng cast.</div>
+<details class="predict"><summary>Đoán trước: compile được không? Chạy ra sao?</summary>
+<pre><code><span class="k">class</span> Product {}
+<span class="k">class</span> Book  <span class="k">extends</span> Product {}
+<span class="k">class</span> Ebook <span class="k">extends</span> Product {}
+
+Product p = <span class="k">new</span> Book();
+Ebook e = (Ebook) p;</code></pre>
+<p><b>Compile được</b>, vì Product có thể là Ebook nên compiler cho phép. Lúc chạy thì <b><code>ClassCastException</code></b>: object thật là Book, không phải Ebook. Cách an toàn: <code>if (p instanceof Ebook e) { … }</code>.</p>
+</details>
+
+<!-- ============ 5 ============ -->
+<h2>5. Polymorphism: overriding vs overloading</h2>
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th>Overriding</th><th>Overloading</th></tr></thead>
+<tbody>
+<tr><td>Là gì</td><td>Subclass viết lại method của cha, <b>cùng chữ ký</b></td><td>Nhiều method cùng tên, <b>khác tham số</b></td></tr>
+<tr><td>Chọn lúc</td><td><b>Runtime</b>, theo object thật</td><td><b>Compile</b>, theo kiểu khai báo của đối số</td></tr>
+<tr><td>Kiểu trả về</td><td>Giống, hoặc là <b>kiểu con</b> (covariant return)<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.3">[JLS §8.4.8.3]</a></sup></td><td>Tuỳ ý</td></tr>
+<tr><td>Access modifier</td><td><b>Không được hẹp hơn</b> (cha <code>public</code> thì con phải <code>public</code>)<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.3">[JLS §8.4.8.3]</a></sup></td><td>Tuỳ ý</td></tr>
+<tr><td>Checked exception</td><td>Không được ném <b>thêm</b> checked exception so với cha<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.3">[JLS §8.4.8.3]</a></sup></td><td>Tuỳ ý</td></tr>
+<tr><td>Chặn</td><td>Method <code>final</code> không override được<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.3.3">[JLS §8.4.3.3]</a></sup></td><td>–</td></tr>
+</tbody></table></div>
+<div class="callout trap">Luôn ghi <code>@Override</code>. JLS nêu đúng bẫy kinh điển: viết <code>equals(Foo that)</code> tưởng là override, thật ra là <b>overload</b> <code>equals(Object)</code>. Có <code>@Override</code> thì compiler báo lỗi ngay.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.6.4.4">[JLS §9.6.4.4]</a></sup> Bẫy này sẽ quay lại ở Day 7 (hashCode/equals).</div>
+
+<h3>Field không override được: cùng gốc với lỗi "static" hôm qua</h3>
+<p>Ví dụ lấy nguyên từ JLS, kèm output chính thức:<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.11.1">[JLS Example 15.11.1-1]</a></sup></p>
+<pre><code><span class="k">class</span> S { <span class="k">int</span> x = 0; }
+<span class="k">class</span> T <span class="k">extends</span> S { <span class="k">int</span> x = 1; }
+
+T t = <span class="k">new</span> T();
+S s = t;                       <span class="c">// cùng 1 object T</span>
+System.out.println(t.x);       <span class="c">// 1</span>
+System.out.println(s.x);       <span class="c">// 0  ← theo kiểu khai báo S</span></code></pre>
+<p>JLS: <i>"only the type of the Primary expression, not the class of the actual object referred to at run time, is used in determining which field to use"</i>. Object T chứa <b>hai</b> field tên <code>x</code>. Field ở subclass chỉ <b>che</b> (hide) field của cha.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.3">[JLS §8.3]</a></sup></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Thứ được chọn</th><th>Quyết định theo</th><th>Lúc nào</th></tr></thead>
+<tbody>
+<tr><td>Field (<code>s.x</code>)</td><td>Kiểu <b>khai báo</b></td><td>Compile</td></tr>
+<tr><td>Static method (<code>p.type()</code>, Day 1)</td><td>Kiểu <b>khai báo</b></td><td>Compile</td></tr>
+<tr><td>Overload nào</td><td>Kiểu <b>khai báo</b> của đối số</td><td>Compile</td></tr>
+<tr><td>Instance method đã override</td><td>Class <b>thật</b> của object</td><td>Runtime</td></tr>
+</tbody></table></div>
+<p class="muted"><small>Phần tiếp theo của chính ví dụ JLS cho cả S và T một method <code>int z() { return x; }</code>. Khi đó <code>s.z()</code> ra <b>1</b>, vì method thì có dynamic dispatch. Đây là lý do truy cập state qua method chứ không qua field.</small></p>
+
+<!-- ============ 6 ============ -->
+<h2>6. Interface &amp; Abstract class</h2>
+<div class="table-wrap"><table class="compare">
+<thead><tr><th></th><th>Abstract class</th><th>Interface</th></tr></thead>
+<tbody>
+<tr><td>Một class được dùng mấy cái</td><td><code>extends</code> <b>1</b></td><td><code>implements</code> <b>nhiều</b><sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.1.5">[JLS §8.1.5]</a></sup></td></tr>
+<tr><td>State (instance field)</td><td>Có</td><td><b>Không</b>: field nào cũng là <code>public static final</code> (hằng số)<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.3">[JLS §9.3]</a></sup></td></tr>
+<tr><td>Method</td><td>Abstract method và method bình thường</td><td>Abstract, <code>default</code>, <code>static</code>, <code>private</code><sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4">[JLS §9.4]</a></sup></td></tr>
+<tr><td><code>new X()</code></td><td colspan="2">Cả hai đều không được.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.1.1.1">[JLS §8.1.1.1]</a></sup> Chỉ <code>new</code> được khi kèm thân class, vd <code>new Refundable() { … }</code>: Java tạo ra một <i>anonymous class</i> kế thừa hoặc implement nó<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.9.1">[JLS §15.9.1]</a></sup> (học ở mục 11)</td></tr>
+<tr><td>Dùng khi</td><td>Nhiều class <b>là cùng một loại</b> và chia sẻ state/code chung (vd: <code>AbstractPayment</code> giữ <code>amount</code>, <code>currency</code>)</td><td>Mô tả <b>khả năng</b>, cho những class không liên quan nhau (vd: <code>Refundable</code> cho cả <code>Order</code> và <code>Payment</code>)</td></tr>
+</tbody></table></div>
+
+<div class="callout ts">Docs NestJS: <i>"TypeScript types and interfaces are erased during compilation, so Nest can't reference them at runtime"</i>, nên inject theo interface phải dùng token string/Symbol, hoặc dùng abstract class.<sup class="src"><a href="https://docs.nestjs.com/fundamentals/custom-providers#interfaces-and-abstract-classes">[NestJS]</a></sup> Java thì khác: interface là một type thật lúc runtime, nên <code>obj instanceof Refundable</code> chạy được, và JVM kiểm tra class có implement interface đó không.<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.5">[JLS §5.5]</a></sup> TS còn so interface theo hình dạng, còn Java bắt class phải ghi rõ <code>implements</code>.</div>
+<p class="muted"><small>Hai interface cùng có <code>default</code> method trùng chữ ký thì class phải tự override để chọn (bạn đã trả lời đúng ở entry test).<sup class="src"><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.4">[JLS §8.4.8.4]</a></sup></small></p>
+
+<!-- ============ Outcome ============ -->
+<h2>Outcome: tự kiểm tra</h2>
+<ul>
+  <li>Kể 4 mức truy cập. Không ghi modifier thì là gì? <code>protected</code> có rộng hơn package access không?</li>
+  <li>Upcast và downcast khác nhau thế nào lúc chạy? <code>as</code> của TS khác cast của Java ở đâu?</li>
+  <li>Overloading vs overriding: chọn lúc nào, theo gì? Override phải tuân những luật gì? Vì sao nên ghi <code>@Override</code>?</li>
+  <li>Abstract class vs interface: khác gì, khi nào dùng cái nào? Vì sao NestJS cần token khi inject theo interface?</li>
+  <li><code>private</code> của Java và của TS khác nhau thế nào lúc runtime?</li>
+  <li>Vì sao getter/setter không tự động là encapsulation? <code>final List</code> có bất biến không?</li>
+  <li>Cái gì <i>không</i> được kế thừa? Private method trùng tên ở subclass có phải override không?</li>
+  <li>Field có override được không? Kể 3 thứ được chọn theo kiểu khai báo.</li>
+</ul>
+
+<h3>Giải thích bằng lời của bạn</h3>
+<div id="explain"></div>
+<div id="explain2"></div>
+
+<h2>Quiz cuối ngày</h2>
+<p class="muted"><small>10 câu hôm nay + 3 câu ôn lại 3 lỗi của Day 1.</small></p>
+<div id="quiz"></div>
+
+<div class="callout ask"><b>Chỗ nào chưa rõ?</b> Hỏi agent trong chat, vd: "protected ở package khác có điều kiện gì?", "sao field không có late binding?", hoặc "khi nào nên chọn abstract class thay vì interface?". Làm quiz xong, dán kết quả vào chat để agent cập nhật report và sheet.</div>
+
+<h2>Nguồn chính</h2>
+<p><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6">JLS §6.6: Access Control</a>: định nghĩa gốc của 4 mức truy cập, có ví dụ.</p>
+<ul class="sources">
+  <li><a href="https://dev.java/learn/inheritance/">dev.java: Inheritance</a></li>
+  <li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.3">JLS §8.4.8.3: Requirements in Overriding and Hiding</a></li>
+  <li><a href="https://docs.nestjs.com/fundamentals/custom-providers#interfaces-and-abstract-classes">NestJS: Interfaces and abstract classes</a> (để đối chiếu)</li>
+  <li><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#member-visibility">TS Handbook: Member Visibility</a> (để đối chiếu)</li>
+  <li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.2">JLS §8.2: Class Members</a></li>
+</ul>
+</main>
+
+<script src="../assets/explain.js"></script>
+<script src="../assets/quiz.js"></script>
+<script>
+Explain.mount("#explain", {
+  id: "day02",
+  topic: "Encapsulation",
+  prompts: ["Là gì? (không dùng chữ getter/setter)", "Tại sao cần? Lấy ví dụ trong Cart/Order", "Bên trong: Java chặn truy cập private ở những tầng nào?", "Khi nào getter/setter KHÔNG phải encapsulation?"]
+});
+Explain.mount("#explain2", {
+  id: "day02-interface",
+  topic: "Abstract class vs Interface",
+  prompts: ["Mỗi cái là gì?", "Tại sao Java cần cả hai?", "Bên trong: interface Java khác interface TS ở đâu lúc runtime?", "Khi nào dùng cái nào? Cho ví dụ Payment / Refundable"]
+});
+
+const JLS = "https://docs.oracle.com/javase/specs/jls/se25/html/";
+Quiz.mount("#quiz", {
+  id: "day02-quiz",
+  title: "Day 2 quiz",
+  mode: "daily",
+  groups: { D2: "Day 2: Encapsulation & Inheritance", P: "Day 2: Cast, Polymorphism, Interface", R: "Ôn lỗi Day 1" },
+  questions: [
+    { group: "D2",
+      q: "<code>class PriceCalculator { double rate; }</code>. Field <code>rate</code> không có modifier. Ai truy cập được?",
+      options: ["Chỉ code cùng package", "Mọi nơi, như public", "Chỉ bên trong PriceCalculator", "Chỉ các class con"],
+      explain: "Không ghi modifier là <b>package access</b>, khác TS (mặc định public).",
+      src: [["JLS §6.6.1", JLS + "jls-6.html#jls-6.6.1"]] },
+    { group: "D2",
+      q: "<code>Order</code> có <code>protected int status</code>. Class <code>OrderReport</code> cùng package, <b>không</b> kế thừa Order, đọc <code>order.status</code>. Kết quả?",
+      options: ["Được, vì cùng package", "Lỗi, không phải subclass", "Chỉ được qua super", "Báo lỗi lúc runtime"],
+      explain: "<code>protected</code> = package access + subclass. Cùng package là đủ.",
+      src: [["JLS §6.6.1", JLS + "jls-6.html#jls-6.6.1"]] },
+    { group: "D2",
+      q: "Trong Cart: <code>private final List&lt;CartItem&gt; items = new ArrayList&lt;&gt;();</code>. Dòng <code>items.add(x);</code> thì sao?",
+      options: ["Chạy bình thường", "Lỗi do final", "Ném UnsupportedOperationException ngay", "Ném IllegalAccessError ngay"],
+      explain: "<code>final</code> khoá biến (không gán lại được), không khoá object. List vẫn sửa được.",
+      src: [["JLS §4.12.4", JLS + "jls-4.html#jls-4.12.4"]] },
+    { group: "D2",
+      q: "<code>Product</code> có <code>private double tax()</code>. <code>Book extends Product</code> khai báo <code>private double tax()</code>. Quan hệ giữa hai method?",
+      options: ["Hai method độc lập", "Book override method Product", "Book hide method Product", "Lỗi compile trùng tên"],
+      explain: "Member private không được kế thừa, nên không có gì để override hay hide. Book chỉ có một method mới trùng tên.",
+      src: [["JLS §8.2", JLS + "jls-8.html#jls-8.2"]] },
+    { group: "D2",
+      q: "<code>Product</code> và <code>Book extends Product</code> đều khai báo field <code>String label</code>. <code>Product p = new Book(); p.label</code> đọc field nào?",
+      options: ["label của Product", "label của Book", "Lỗi trùng field", "Luôn trả null"],
+      explain: "Field được chọn theo <b>kiểu khai báo</b> (Product), không theo object thật. Field chỉ bị hide, không override.",
+      src: [["JLS §15.11.1", JLS + "jls-15.html#jls-15.11.1"], ["JLS §8.3", JLS + "jls-8.html#jls-8.3"]] },
+    { group: "D2",
+      q: "Cái nào <b>không bao giờ</b> được subclass kế thừa?",
+      options: ["Constructor riêng của class cha", "Method public của class cha", "Field protected của class cha", "Method protected của class cha"],
+      explain: "\"Constructor declarations are not members. They are never inherited.\" Subclass phải tự gọi <code>super(…)</code>.",
+      src: [["JLS §8.8", JLS + "jls-8.html#jls-8.8"]] },
+
+    { group: "P",
+      q: "<code>Book</code> và <code>Ebook</code> cùng <code>extends Product</code>. <code>Product p = new Book(); Ebook e = (Ebook) p;</code> Kết quả?",
+      options: ["Ném ClassCastException khi chạy code", "Lỗi compile do sai kiểu", "e là null, không lỗi", "e trỏ tới object Book"],
+      explain: "Product có thể là Ebook nên compiler cho phép cast. Lúc chạy JVM kiểm tra object thật (Book), thấy không phải Ebook thì ném <code>ClassCastException</code>. Khác TS: <code>as</code> không kiểm tra gì lúc chạy.",
+      src: [["JLS §5.5", JLS + "jls-5.html#jls-5.5"], ["TS: Type Assertions", "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions"]] },
+    { group: "P",
+      q: "<code>Product p = null;</code> Biểu thức <code>p instanceof Product</code> cho ra gì?",
+      options: ["<code>false</code>", "<code>true</code>", "<code>NullPointerException</code>", "<code>CompileError</code>"],
+      explain: "JLS: nếu giá trị bên trái là null thì kết quả là <code>false</code>, không ném exception. Vì vậy <code>instanceof</code> đồng thời là một phép kiểm tra null.",
+      src: [["JLS §15.20.2", JLS + "jls-15.html#jls-15.20.2"]] },
+    { group: "P",
+      q: "<code>Product</code> có <code>public String name()</code>. <code>Book extends Product</code> viết <code>String name()</code> (không có modifier). Kết quả?",
+      options: ["Lỗi compile, phải là public", "Hợp lệ, override bình thường", "Hợp lệ, nhưng là overload", "Lỗi runtime khi gọi name()"],
+      explain: "Method override không được có access hẹp hơn method bị override. Cha là <code>public</code> thì con cũng phải <code>public</code>.",
+      src: [["JLS §8.4.8.3", JLS + "jls-8.html#jls-8.4.8.3"]] },
+    { group: "P",
+      q: "Docs NestJS nói interface TS không dùng làm DI token được, vì bị xoá khi compile. Còn ở Java, <code>obj instanceof Refundable</code> (Refundable là interface) thì sao?",
+      options: ["Chạy được, vì interface tồn tại lúc runtime", "Lỗi compile, vì interface bị xoá khi compile", "Luôn trả false, vì interface không có object", "Chỉ chạy được khi Refundable là abstract class"],
+      explain: "Interface Java là một type thật lúc runtime. JVM kiểm tra class của object có implement interface đó không. TS interface thì chỉ tồn tại lúc type check.",
+      src: [["JLS §5.5", JLS + "jls-5.html#jls-5.5"], ["NestJS: Interfaces and abstract classes", "https://docs.nestjs.com/fundamentals/custom-providers#interfaces-and-abstract-classes"]] },
+    { group: "R",
+      q: "Ôn: <code>void reset(List&lt;String&gt; l) { l = new ArrayList&lt;&gt;(); }</code>. Caller truyền vào list đang có 3 phần tử. Sau khi gọi, list của caller có mấy phần tử?",
+      options: ["<code>3</code>", "<code>0</code>", "<code>null</code>", "<code>CompileError</code>"],
+      explain: "Gán lại <code>l</code> chỉ đổi biến tham số (bản copy của reference). List của caller không bị đụng tới.",
+      src: [["JLS §8.4.1", JLS + "jls-8.html#jls-8.4.1"]] },
+    { group: "R",
+      q: "Ôn: <code>Payment</code> và <code>CardPayment extends Payment</code> đều có <code>static String type()</code>. <code>Payment p = new CardPayment(); p.type()</code> trả về bản của ai?",
+      options: ["Bản của Payment", "Bản của CardPayment", "Lỗi lúc compile", "Lỗi lúc runtime"],
+      explain: "Static method không có target reference, nên được chọn lúc compile theo kiểu khai báo (Payment). Cùng cơ chế với field ở phần 4.",
+      src: [["JLS §15.12.4.1", JLS + "jls-15.html#jls-15.12.4.1"], ["JLS §8.4.8.2", JLS + "jls-8.html#jls-8.4.8.2"]] },
+    { group: "R",
+      q: "Ôn: <code>String s = \"sale\"; String part = \"le\";</code> (part là biến thường). Biểu thức nào cho <code>s == …</code> là <b>true</b>?",
+      options: ["<code>\"sale\"</code>", "<code>new String(\"sale\")</code>", "<code>\"sa\" + part</code>", "<code>new String(s)</code>"],
+      explain: "Literal <code>\"sale\"</code> luôn trỏ tới cùng một object String. <code>new</code> luôn tạo object mới, và nối chuỗi có biến thì được tính lúc chạy, cũng tạo String mới. Vì vậy chỉ có literal là <code>==</code> ra true.",
+      src: [["JLS §3.10.5", JLS + "jls-3.html#jls-3.10.5"], ["JLS §15.9.4", JLS + "jls-15.html#jls-15.9.4"], ["JLS §15.18.1", JLS + "jls-15.html#jls-15.18.1"]] }
+  ]
+});
+</script>
+</body>
+</html>

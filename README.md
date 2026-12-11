@@ -21,7 +21,8 @@ Lịch chi tiết theo từng ngày, kèm số video cần xem: [reference/roadm
 | Ngày | Bài | Trạng thái |
 |---|---|---|
 | Trước D1 | [0001: Cài JDK 25 + Phase 1 entry test](lessons/0001-phase1-entry-test.html) | ✅ 14/30: OOP/SOLID vững, mục 7–20 cần học kỹ |
-| D1 · 14/12 | [0002: Basic OOP, bên trong JVM](lessons/0002-day01-basic-oop-inside-the-jvm.html) | ⏳ Sẵn sàng |
+| D1 · học 11/12 | [0002: Basic OOP, bên trong JVM](lessons/0002-day01-basic-oop-inside-the-jvm.html) | ✅ Quiz 5/8 · [report](report/2026-12-11/report-vi.md) |
+| D2 | [0003: Encapsulation, Inheritance, Polymorphism, Interface](lessons/0003-day02-oop-pillars.html) | ⏳ Sẵn sàng |
 
 ## Mỗi ngày học thế nào
 
